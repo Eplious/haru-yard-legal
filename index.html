@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>법무 안내 · HARU YARD</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f6f4ee;
+      --surface: #fffdf8;
+      --ink: #24231e;
+      --accent: #174b3a;
+      --accent-soft: #e7f2ea;
+      --border: #6e8277;
+      font-family: system-ui, "Malgun Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    main {
+      box-sizing: border-box;
+      max-width: 38rem;
+      margin: clamp(1rem, 8vh, 5rem) auto;
+      padding: 0 1rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2, ul { margin: 0; }
+    h1 { font-size: 1.25rem; }
+    h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: .2em;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      box-sizing: border-box;
+      min-height: 2.75rem;
+      padding: .35rem .65rem;
+      border-radius: .45rem;
+    }
+
+    nav a[aria-current="page"] {
+      background: var(--accent);
+      color: var(--surface);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    section {
+      padding: clamp(1rem, 5vw, 2rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+    }
+
+    ul {
+      display: grid;
+      gap: .65rem;
+      margin-top: 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    li a {
+      display: block;
+      padding: .75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: .45rem;
+      font-weight: 600;
+    }
+
+    li a:hover, nav a:not([aria-current]):hover { background: var(--accent-soft); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>HARU YARD</h1>
+      <nav id="languages" aria-label="언어">
+        <a href="?lang=ko" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+        <a href="?lang=en" lang="en" hreflang="en">English</a>
+        <a href="?lang=ja" lang="ja" hreflang="ja">日本語</a>
+      </nav>
+    </header>
+
+    <section lang="ko" data-lang="ko">
+      <h2>법무 안내</h2>
+      <ul>
+        <li><a href="./privacy/">개인정보처리방침</a></li>
+        <li><a href="./delete-account/">계정 및 데이터 삭제</a></li>
+      </ul>
+    </section>
+
+    <section lang="en" data-lang="en" hidden>
+      <h2>Legal information</h2>
+      <ul>
+        <li><a href="./privacy/?lang=en">Privacy policy</a></li>
+        <li><a href="./delete-account/?lang=en">Delete account and data</a></li>
+      </ul>
+    </section>
+
+    <section lang="ja" data-lang="ja" hidden>
+      <h2>法務情報</h2>
+      <ul>
+        <li><a href="./privacy/?lang=ja">プライバシーポリシー</a></li>
+        <li><a href="./delete-account/?lang=ja">アカウントとデータの削除</a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const labels = {
+      ko: { navigation: '언어', korean: '한국어' },
+      en: { navigation: 'Language', korean: 'Korean' },
+      ja: { navigation: '言語', korean: '韓国語' }
+    };
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    const language = Object.hasOwn(labels, requested) ? requested : 'ko';
+    document.documentElement.lang = language;
+
+    for (const section of document.querySelectorAll('[data-lang]')) {
+      section.hidden = section.dataset.lang !== language;
+      if (!section.hidden) document.title = section.querySelector('h2').textContent + ' · HARU YARD';
+    }
+
+    const navigation = document.querySelector('#languages');
+    navigation.setAttribute('aria-label', labels[language].navigation);
+    const koreanLink = navigation.querySelector('[hreflang="ko"]');
+    koreanLink.textContent = labels[language].korean;
+    koreanLink.lang = language;
+    for (const link of navigation.querySelectorAll('a')) {
+      if (link.hreflang === language) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  </script>
+</body>
+</html>
