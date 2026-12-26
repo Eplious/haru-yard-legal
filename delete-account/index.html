@@ -1,1 +1,1334 @@
-init
+<!DOCTYPE html>
+<html lang="ko" data-active-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow">
+  <title>계정 및 데이터 삭제 안내 · 하루의 마당 (HARU YARD)</title>
+  <meta name="description" content="하루의 마당(HARU YARD) 계정 및 데이터 삭제 안내 및 비로그인 웹 삭제 요청 (KO/EN/JA)">
+  <style>
+    :root {
+      --bg: #F6F6F4;
+      --surface: #FFFFFF;
+      --surface-alt: #EFEFEA;
+      --border: #E2E2DA;
+      --border-strong: #C9C9BE;
+      --ink: #1A1C19;
+      --ink-2: #444943;
+      --muted: #575C56;
+      --accent: #335037;
+      --accent-hover: #263E29;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E5EFE4;
+      --accent-soft-ink: #233C26;
+      --amber-soft: #FDF3DE;
+      --amber-ink: #6B3F05;
+      --info-soft: #EBF1F6;
+      --info-ink: #1E425D;
+      --danger: #A62824;
+      --danger-hover: #881F1C;
+      --danger-ink: #FFFFFF;
+      --danger-soft: #FCEEEC;
+      --danger-soft-ink: #881F1C;
+      --shadow: 0 1px 2px rgba(20, 24, 20, 0.04), 0 8px 24px rgba(20, 24, 20, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Yu Gothic UI", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111213;
+        --surface: #1A1C1E;
+        --surface-alt: #232629;
+        --border: #2E3237;
+        --border-strong: #434950;
+        --ink: #F2F4F3;
+        --ink-2: #C7CDC9;
+        --muted: #A1A8A3;
+        --accent: #8EC696;
+        --accent-hover: #A4D5AB;
+        --accent-ink: #0E1B10;
+        --accent-soft: #1B2E20;
+        --accent-soft-ink: #B7E4BD;
+        --amber-soft: #2C2416;
+        --amber-ink: #F4CB83;
+        --info-soft: #1B2732;
+        --info-ink: #AED0EB;
+        --danger: #F58982;
+        --danger-hover: #F8A19B;
+        --danger-ink: #1C0A09;
+        --danger-soft: #331C1C;
+        --danger-soft-ink: #F8B4B0;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* Language visibility */
+    .lang-block { display: none; }
+    html[data-active-lang="ko"] .lang-block[data-lang="ko"],
+    html[data-active-lang="en"] .lang-block[data-lang="en"],
+    html[data-active-lang="ja"] .lang-block[data-lang="ja"] { display: block; }
+    .lang-inline { display: none; }
+    html[data-active-lang="ko"] .lang-inline[data-lang="ko"],
+    html[data-active-lang="en"] .lang-inline[data-lang="en"],
+    html[data-active-lang="ja"] .lang-inline[data-lang="ja"] { display: inline; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 36px;
+    }
+    .nav-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    /* Container */
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(25px, 4vw, 33px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--ink-2);
+      max-width: 68ch;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .meta-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .meta-value {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .card p { margin: 0 0 12px; color: var(--ink-2); }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul, .card ol { margin: 8px 0 14px; padding-left: 20px; color: var(--ink-2); }
+    .card li { margin-bottom: 7px; }
+    .card strong { color: var(--ink); }
+
+    /* Menu Breadcrumb Path */
+    .path-box {
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 12px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .path-arrow { opacity: 0.7; font-weight: 400; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin: 14px 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .callout-amber {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      border-left: 4px solid var(--amber-ink);
+    }
+    .callout-danger {
+      background: var(--danger-soft);
+      color: var(--danger-soft-ink);
+      border-left: 4px solid var(--danger);
+    }
+    .callout-sage {
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      border-left: 4px solid var(--accent);
+    }
+    .callout-info {
+      background: var(--info-soft);
+      color: var(--info-ink);
+      border-left: 4px solid var(--info-ink);
+    }
+    .callout strong { color: inherit; }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-full { grid-column: 1 / -1; }
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .req { color: var(--danger); margin-left: 3px; }
+    .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      min-height: 44px;
+    }
+    textarea { min-height: 92px; resize: vertical; line-height: 1.55; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+    .check-row span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15px;
+      min-height: 46px;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: var(--danger-ink);
+    }
+    .btn-danger:hover { background: var(--danger-hover); color: var(--danger-ink); }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-accent:hover { background: var(--accent-hover); color: var(--accent-ink); }
+    .btn-soft {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-soft:hover { border-color: var(--accent); color: var(--accent); }
+    .btn[disabled] { opacity: 0.6; cursor: wait; }
+
+    /* Result / Fallback Panel */
+    .status-panel {
+      display: none;
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      border: 1.5px solid var(--border);
+    }
+    .status-panel.visible { display: block; }
+    .status-panel.ok {
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      border-color: var(--accent);
+    }
+    .status-panel.fallback {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      border-color: var(--amber-ink);
+    }
+    .status-panel h3 { margin: 0 0 8px; font-size: 16.5px; color: inherit; }
+    .status-panel p { margin: 0 0 10px; color: inherit; font-size: 14.5px; }
+    .fallback-preview {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0 12px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 14px;
+      line-height: 1.58;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    td { color: var(--ink-2); }
+    tr:last-child td { border-bottom: 0; }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-delete { background: var(--danger-soft); color: var(--danger-soft-ink); }
+    .tag-anon { background: var(--info-soft); color: var(--info-ink); }
+    .tag-retain { background: var(--amber-soft); color: var(--amber-ink); }
+
+    code.tech {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* Timeline Grid */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .timeline-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .timeline-box strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .timeline-box p { font-size: 14px; margin: 0; color: var(--ink-2); }
+
+    .footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 10px 14px; }
+      .shell { padding: 18px 14px 48px; }
+      .hero { padding: 22px 18px; }
+      .card { padding: 20px 16px; }
+      .lang-btn { padding: 6px 10px; font-size: 12.5px; }
+    }
+  </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('lang') || '').toLowerCase();
+      var lang = (q === 'en' || q === 'ja' || q === 'ko') ? q : 'ko';
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="HARU YARD">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="7.5" cy="9.5" r="2.2"></circle>
+            <circle cx="12" cy="7.2" r="2.2"></circle>
+            <circle cx="16.5" cy="9.5" r="2.2"></circle>
+            <path d="M12 12c-3.1 0-5.4 2.1-5.4 4.6 0 1.6 1.3 2.9 3 2.9 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-2.9 0-2.5-2.3-4.6-5.4-4.6z"></path>
+          </svg>
+        </span>
+        <span class="lang-inline" data-lang="ko">하루의 마당 · HARU YARD</span>
+        <span class="lang-inline" data-lang="en">HARU YARD</span>
+        <span class="lang-inline" data-lang="ja">HARU YARD</span>
+      </a>
+
+      <div class="topbar-controls">
+        <a class="nav-pill" data-cross-link="../privacy/" href="../privacy/">
+          <span class="lang-inline" data-lang="ko">개인정보처리방침</span>
+          <span class="lang-inline" data-lang="en">Privacy Policy</span>
+          <span class="lang-inline" data-lang="ja">プライバシーポリシー</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- ==================== KOREAN (KO) ==================== -->
+    <div class="lang-block" data-lang="ko">
+      <section class="hero">
+        <span class="eyebrow">하루의 마당 · HARU YARD 공식 삭제 안내 · v1.0 RC</span>
+        <h1>하루의 마당 · HARU YARD 계정 및 데이터 삭제</h1>
+        <p class="lead">
+          앱을 설치한 상태라면 앱 안에서 즉시 계정과 개인 데이터를 삭제할 수 있으며,
+          앱을 삭제했거나 로그인할 수 없는 경우에도 이 페이지에서 비로그인 삭제 요청을 접수할 수 있습니다.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">앱명</span>
+            <span class="meta-value">하루의 마당 · HARU YARD</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">개발자 · 운영자</span>
+            <span class="meta-value">HARU YARD</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">처리 기한</span>
+            <span class="meta-value">앱 내 즉시 · 웹 요청 확인 후 7일 이내</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">지원 이메일</span>
+            <span class="meta-value">haruyard.support@gmail.com</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">방법 1 · 권장</span>앱 안에서 즉시 계정 및 데이터 삭제</h2>
+        <p>가장 빠르고 안전하게 본인을 확인한 뒤 삭제할 수 있는 방법입니다. 가입이나 반려동물 등록을 마치지 않은 상태에서도 동일 메뉴에 접근할 수 있습니다.</p>
+        <div class="path-box" aria-label="앱 내 삭제 경로">
+          <span>마이</span><span class="path-arrow">→</span>
+          <span>계정 및 앱 정보</span><span class="path-arrow">→</span>
+          <span>계정 및 데이터 삭제</span>
+        </div>
+        <ol>
+          <li>앱 하단 <strong>마이</strong> 탭을 연 뒤 <strong>계정 및 앱 정보</strong>를 선택합니다.</li>
+          <li><strong>계정 및 데이터 삭제</strong>를 눌러 현재 로그인 수단으로 본인 재인증을 진행합니다.</li>
+          <li>삭제 범위와 복구 불가 안내를 확인하고 최종 삭제를 확정합니다.</li>
+        </ol>
+        <div class="callout callout-amber">
+          <strong>계정 삭제와 공유 데이터</strong> 다인 가족방 방장은 다른 구성원에게 방장 권한을 승계한 뒤 계정을 삭제할 수 있습니다. 일반 구성원이 계정을 삭제하지 않고 가족방에서 나가면(<code class="tech">haru_leave_household</code>) 방에 접근할 수 없게 되며, 기존 공유 기록과 미디어는 남습니다.
+        </div>
+      </section>
+
+      <section class="card" id="ko-web-form">
+        <h2><span class="step-badge">방법 2</span>앱 없이 비로그인 웹 삭제 요청</h2>
+        <div class="callout callout-danger">
+          <strong>중요 안내:</strong> 웹 삭제 요청은 <strong>접수만으로 즉시 삭제되지 않으며, 카카오·네이버·Google·이메일 등 가입 수단별 본인 확인을 거친 후 처리됩니다.</strong> 타인의 계정을 무단으로 삭제하려는 악용을 막기 위한 필수 절차입니다.
+        </div>
+        <form class="deletion-form" data-form-lang="ko" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ko-provider">가입 로그인 수단<span class="req">*</span></label>
+              <select id="ko-provider" name="provider" required>
+                <option value="kakao">카카오 (Kakao)</option>
+                <option value="naver">네이버 (NAVER)</option>
+                <option value="google">Google</option>
+                <option value="email">이메일 (Email)</option>
+                <option value="apple">Apple (향후 iOS 지원 예정)</option>
+              </select>
+              <span class="hint">네이버 계정은 가상 이메일 매핑을 사용하므로 가입 당시 닉네임·네이버 계정 정보를 함께 적어 주세요.</span>
+            </div>
+
+            <div class="field">
+              <label for="ko-identifier">가입 이메일 또는 앱 닉네임<span class="req">*</span></label>
+              <input id="ko-identifier" name="identifier" type="text" required maxlength="160" placeholder="예: 앱 내 보호자 닉네임">
+            </div>
+
+            <div class="field">
+              <label for="ko-contact">본인 확인 안내를 받을 이메일<span class="req">*</span></label>
+              <input id="ko-contact" name="contact_email" type="email" required maxlength="160" placeholder="본인 확인 및 완료 통지를 받을 이메일 주소">
+            </div>
+
+            <div class="field">
+              <label for="ko-household">가족방 참여 상태</label>
+              <select id="ko-household" name="household_status">
+                <option value="unknown">잘 모르겠음</option>
+                <option value="none_or_member">가족방 없음 또는 일반 구성원</option>
+                <option value="solo_owner">1인 가족방 방장</option>
+                <option value="multi_owner">다인 가족방 방장 (승계 필요)</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="ko-details">추가 확인 정보 (선택)</label>
+              <textarea id="ko-details" name="details" maxlength="600" placeholder="반려동물 이름, 방장 승계 대상 구성원 닉네임 등 본인 확인에 도움이 되는 정보를 적어 주세요. 비밀번호는 절대 입력하지 마세요."></textarea>
+            </div>
+
+            <div class="field field-full">
+              <label class="check-row">
+                <input type="checkbox" name="ack" required>
+                <span>웹 요청 접수만으로 즉시 삭제되지 않으며 가입 수단별 본인 확인 후 영구 삭제되고, 삭제 완료 후에는 복구할 수 없음을 이해했습니다.</span>
+              </label>
+            </div>
+
+            <div class="field field-full actions">
+              <button type="submit" class="btn btn-danger">계정 삭제 요청 접수</button>
+              <span class="hint">자동 접수에 문제가 있으면 haruyard.support@gmail.com 이메일 대체 안내가 바로 표시됩니다.</span>
+            </div>
+          </div>
+          <div class="status-panel" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">삭제 범위</span>삭제·비식별화 및 보관 예외 항목</h2>
+        <p>비공개 가족방의 공용 반려동물 프로필(<code class="tech">household_pets</code>), 마당 상태(<code class="tech">household_yard_state</code>), 앨범 게시물(<code class="tech">household_album_posts</code>)과 댓글(<code class="tech">household_album_comments</code>), 비공개 <code class="tech">family-media</code> 버킷에 보관되는 앨범 미디어는 그 방의 현재 구성원에게만 공유됩니다.</p>
+        <p>개인 산책 GPS 원본 경로(폴리라인)는 가족방 구성원이나 다른 사람에게 공유하지 않습니다. 가족 앨범의 <code class="tech">walk_summary</code>에는 거리·소요 시간·완료 여부만 저장합니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>처리 구분</th>
+                <th>대상 데이터</th>
+                <th>처리 방식 및 설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag tag-delete">즉시 영구 삭제</span></td>
+                <td>계정(<code class="tech">auth.users</code>)·세션, 개인 프로필(<code class="tech">profiles</code>), 개인 산책 원좌표(<code class="tech">walks.raw_points</code>), 개인 미디어(<code class="tech">walk-media/{uid}/</code>·<code class="tech">walk-media/minime/{uid}/</code>), 초대 코드·별씨앗, 기기 로컬 캐시·위젯·예약 알림</td>
+                <td>복구할 수 없도록 서버 및 기기에서 영구 삭제합니다. 방장 혼자 쓰는 가족방이 해산되면 해당 방의 기록과 <code class="tech">family-media</code> 버킷에 있는 해당 방의 미디어를 삭제합니다.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-anon">가족방 공용 보존 · 비식별화</span></td>
+                <td>공용 돌봄·투약 기록, 반려동물 프로필, 마당 상태, 앨범 게시물과 댓글, 비공개 <code class="tech">family-media</code> 미디어 및 참조 중인 공유 파생 미디어</td>
+                <td>방장 승계 후 기존 방장의 계정을 삭제하거나 일반 구성원의 계정을 삭제하면 작성자·수정자 식별자(<code class="tech">author_id</code>·<code class="tech">updated_by</code>·<code class="tech">actor_id</code>·<code class="tech">created_by</code> 등)를 비식별화합니다. 남은 가족을 위해 공유 기록과 해당 방의 비공개 <code class="tech">family-media</code> 미디어를 보존합니다. 미니미 등 공유 파생 미디어는 남은 기록에서 참조 중인 파일을 보존합니다.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-retain">법령상 보관 예외</span></td>
+                <td colspan="2">현재 유료 결제 미제공 상태로 전자상거래법 등 거래 보관 예외가 없으며, 관련 법령상 보존 의무가 발생하는 경우에 한해 법정 기간 보관 후 지체 없이 파기합니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">처리 기한</span>처리 일정 및 재가입 안내</h2>
+        <div class="timeline-grid">
+          <div class="timeline-box">
+            <strong>앱 내 삭제 · 즉시 처리</strong>
+            <p>본인 재인증과 최종 확인 즉시 계정 삭제를 실행합니다. 네트워크·저장소 정리가 일시 지연되면 정리 완료까지 안전하게 자동 재시도합니다.</p>
+          </div>
+          <div class="timeline-box">
+            <strong>웹 삭제 요청 · 본인 확인 후 7일 이내</strong>
+            <p>가입 수단(카카오·네이버·Google·이메일)별 본인 확인이 완료된 날로부터 <strong>7일 이내</strong>에 삭제를 마치고 연락 이메일로 결과를 안내합니다.</p>
+          </div>
+        </div>
+        <p style="margin-top: 14px;">삭제된 계정과 개인 산책·프로필 데이터는 복구할 수 없으며, 동일 소셜 계정으로 다시 가입하면 기존 데이터가 연결되지 않은 새 계정이 생성됩니다. 시행일: 2026-12-26</p>
+      </section>
+    </div>
+
+    <!-- ==================== ENGLISH (EN) ==================== -->
+    <div class="lang-block" data-lang="en">
+      <section class="hero">
+        <span class="eyebrow">HARU YARD Official Deletion Guide · v1.0 RC</span>
+        <h1>HARU YARD Account &amp; Data Deletion</h1>
+        <p class="lead">
+          You can permanently delete your account and personal data immediately inside the HARU YARD app,
+          or submit an unauthenticated web deletion request below if you no longer have the app installed.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">App Name</span>
+            <span class="meta-value">HARU YARD</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Developer</span>
+            <span class="meta-value">HARU YARD</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Processing Time</span>
+            <span class="meta-value">In-app: Immediate · Web: Within 7 days after verification</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Support Email</span>
+            <span class="meta-value">haruyard.support@gmail.com</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">Method 1 · Recommended</span>Delete Immediately Inside the App</h2>
+        <p>Deleting in-app is the fastest path and automatically verifies your active session. This menu is available even if you have not finished onboarding or adding a pet.</p>
+        <div class="path-box" aria-label="In-app deletion path">
+          <span>Profile</span><span class="path-arrow">→</span>
+          <span>Account &amp; app info</span><span class="path-arrow">→</span>
+          <span>Delete account &amp; data</span>
+        </div>
+        <ol>
+          <li>Open the <strong>Profile</strong> tab and tap <strong>Account &amp; app info</strong>.</li>
+          <li>Select <strong>Delete account &amp; data</strong> and complete recent identity verification with your sign-in provider.</li>
+          <li>Review the deletion scope and confirm permanent deletion.</li>
+        </ol>
+        <div class="callout callout-amber">
+          <strong>Account deletion and shared data</strong> The owner of a multi-member room must transfer ownership to another member before deleting their account. When a regular member leaves a family room without deleting their account (<code class="tech">haru_leave_household</code>), they lose access to the room. Existing shared records and media remain.
+        </div>
+      </section>
+
+      <section class="card" id="en-web-form">
+        <h2><span class="step-badge">Method 2</span>Web Deletion Request (Without the App)</h2>
+        <div class="callout callout-danger">
+          <strong>Important Notice:</strong> Submitting this web form <strong>does not delete your account immediately. Your request will be processed only after provider-specific identity verification (Kakao, NAVER, Google, or Email)</strong> to prevent unauthorized deletion.
+        </div>
+        <form class="deletion-form" data-form-lang="en" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="en-provider">Sign-In Provider<span class="req">*</span></label>
+              <select id="en-provider" name="provider" required>
+                <option value="google">Google</option>
+                <option value="email">Email</option>
+                <option value="kakao">Kakao</option>
+                <option value="naver">NAVER</option>
+                <option value="apple">Apple (Planned for iOS)</option>
+              </select>
+              <span class="hint">NAVER accounts use an internal provider mapping rather than a standalone email; please also include your app nickname.</span>
+            </div>
+
+            <div class="field">
+              <label for="en-identifier">Sign-In Email or App Nickname<span class="req">*</span></label>
+              <input id="en-identifier" name="identifier" type="text" required maxlength="160" placeholder="e.g., your HARU YARD nickname">
+            </div>
+
+            <div class="field">
+              <label for="en-contact">Contact Email for Verification<span class="req">*</span></label>
+              <input id="en-contact" name="contact_email" type="email" required maxlength="160" placeholder="Email where we can send verification steps and confirmation">
+            </div>
+
+            <div class="field">
+              <label for="en-household">Family Room Status</label>
+              <select id="en-household" name="household_status">
+                <option value="unknown">Not sure</option>
+                <option value="none_or_member">No family room or regular member</option>
+                <option value="solo_owner">Solo family room owner</option>
+                <option value="multi_owner">Multi-member family room owner (needs transfer)</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="en-details">Additional Verification Details (Optional)</label>
+              <textarea id="en-details" name="details" maxlength="600" placeholder="Optional clues such as pet name or designated successor nickname. Never enter your password."></textarea>
+            </div>
+
+            <div class="field field-full">
+              <label class="check-row">
+                <input type="checkbox" name="ack" required>
+                <span>I understand that submitting this form does not immediately delete my account, that provider-specific identity verification is required, and that permanent deletion cannot be undone.</span>
+              </label>
+            </div>
+
+            <div class="field field-full actions">
+              <button type="submit" class="btn btn-danger">Submit Deletion Request</button>
+              <span class="hint">If online submission is unavailable, an email fallback to haruyard.support@gmail.com will appear automatically.</span>
+            </div>
+          </div>
+          <div class="status-panel" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">Data Scope</span>What Is Deleted, Anonymized, or Retained</h2>
+        <p>Only current members of a private family room can access its shared pet profiles (<code class="tech">household_pets</code>), yard state (<code class="tech">household_yard_state</code>), album posts (<code class="tech">household_album_posts</code>) and comments (<code class="tech">household_album_comments</code>), and album media in the private <code class="tech">family-media</code> bucket.</p>
+        <p>Your raw GPS walk route (polyline) is never shared with family room members or anyone else. The family album’s <code class="tech">walk_summary</code> stores only distance, duration, and completion status.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Affected Data</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag tag-delete">Deleted Permanently</span></td>
+                <td>Account (<code class="tech">auth.users</code>) &amp; sessions, personal profile (<code class="tech">profiles</code>), raw GPS walk routes (<code class="tech">walks.raw_points</code>), personal media (<code class="tech">walk-media/{uid}/</code>, <code class="tech">walk-media/minime/{uid}/</code>), invites, star seeds, and account-scoped local device cache, widgets, and alarms</td>
+                <td>Irreversibly removed from server storage and local device storage. When a solo family room is dissolved, its records and its media in the <code class="tech">family-media</code> bucket are deleted.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-anon">Shared Preservation &amp; Anonymization</span></td>
+                <td>Shared care and medication records, pet profiles, yard state, album posts and comments, private <code class="tech">family-media</code> media, and shared derived media still in use</td>
+                <td>When a former owner or regular member deletes their account, author and editor identifiers (including <code class="tech">author_id</code>, <code class="tech">updated_by</code>, <code class="tech">actor_id</code>, and <code class="tech">created_by</code>) are anonymized. Shared records and the room’s media in the private <code class="tech">family-media</code> bucket remain available to the remaining members. Shared derived media, such as Mini-Me assets, is kept when it is still referenced by surviving records.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-retain">Statutory retention exceptions</span></td>
+                <td colspan="2">No paid transactions are currently offered, so no e-commerce billing retention exception applies; data is retained only if required by applicable law and deleted immediately upon expiration.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">Timeline</span>Processing Timeframe &amp; Re-Registration</h2>
+        <div class="timeline-grid">
+          <div class="timeline-box">
+            <strong>In-App Deletion · Immediate</strong>
+            <p>Deletion starts immediately after re-authentication and confirmation. If storage cleanup encounters a transient error, it retries automatically until complete.</p>
+          </div>
+          <div class="timeline-box">
+            <strong>Web Request · Within 7 Days</strong>
+            <p>Completed within <strong>7 days</strong> after provider-specific identity verification (Kakao, NAVER, Google, or Email), followed by email confirmation.</p>
+          </div>
+        </div>
+        <p style="margin-top: 14px;">Deleted accounts and personal data cannot be recovered. Signing up again with the same social provider creates a fresh account with no prior personal history. Effective date: December 26, 2026</p>
+      </section>
+    </div>
+
+    <!-- ==================== JAPANESE (JA) ==================== -->
+    <div class="lang-block" data-lang="ja">
+      <section class="hero">
+        <span class="eyebrow">HARU YARD 公式アカウント削除案内 · v1.0 RC</span>
+        <h1>HARU YARD アカウントとデータの削除</h1>
+        <p class="lead">
+          アプリをインストール済みの場合はアプリ内から即時削除できます。
+          アプリを削除済み、またはログインできない場合でも、本ページのウェブ申請フォームから削除を依頼できます。
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">アプリ名</span>
+            <span class="meta-value">HARU YARD</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">開発者・運営者</span>
+            <span class="meta-value">HARU YARD</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">処理期限</span>
+            <span class="meta-value">アプリ内：即時 · ウェブ：本人確認後7日以内</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">サポートメール</span>
+            <span class="meta-value">haruyard.support@gmail.com</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">方法 1 · 推奨</span>アプリ内からの即時削除</h2>
+        <p>最も速く安全に本人確認と削除を完了できる方法です。初期設定やペット登録が完了していないアカウントからでも同じメニューを開けます。</p>
+        <div class="path-box" aria-label="アプリ内削除パス">
+          <span>マイ</span><span class="path-arrow">→</span>
+          <span>アカウント・アプリ情報</span><span class="path-arrow">→</span>
+          <span>アカウントとデータの削除</span>
+        </div>
+        <ol>
+          <li>アプリ下部の <strong>マイ</strong> タブから <strong>アカウント・アプリ情報</strong> を開きます。</li>
+          <li><strong>アカウントとデータの削除</strong> を選び、ご利用中のログイン手段で本人再認証を行います。</li>
+          <li>削除対象と復元不可の注意事項を確認のうえ、削除を確定します。</li>
+        </ol>
+        <div class="callout callout-amber">
+          <strong>アカウント削除と共有データ</strong> 複数人の家族ルームのオーナーは、アカウント削除前に別のメンバーへ権限を引き継ぐ必要があります。 一般メンバーがアカウントを削除せず家族ルームから退出すると（<code class="tech">haru_leave_household</code>）、ルームへのアクセス権を失い、共有記録とメディアは残ります。
+        </div>
+      </section>
+
+      <section class="card" id="ja-web-form">
+        <h2><span class="step-badge">方法 2</span>アプリなしでのウェブ削除申請（未ログイン）</h2>
+        <div class="callout callout-danger">
+          <strong>重要なご案内：</strong>ウェブ申請は<strong>受付のみで即時削除されるものではありません。不正削除を防ぐため、Kakao・NAVER・Google・メールなどログイン方法ごとの本人確認を完了したうえで削除処理を行います。</strong>
+        </div>
+        <form class="deletion-form" data-form-lang="ja" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ja-provider">登録ログイン方法<span class="req">*</span></label>
+              <select id="ja-provider" name="provider" required>
+                <option value="google">Google</option>
+                <option value="email">メール (Email)</option>
+                <option value="kakao">Kakao</option>
+                <option value="naver">NAVER</option>
+                <option value="apple">Apple（今後のiOS版で対応予定）</option>
+              </select>
+              <span class="hint">NAVERログインは内部識別子マッピングを使用するため、アプリ内のニックネームも併せてご記入ください。</span>
+            </div>
+
+            <div class="field">
+              <label for="ja-identifier">登録メールアドレスまたはニックネーム<span class="req">*</span></label>
+              <input id="ja-identifier" name="identifier" type="text" required maxlength="160" placeholder="例：アプリ内のニックネーム">
+            </div>
+
+            <div class="field">
+              <label for="ja-contact">本人確認の連絡先メールアドレス<span class="req">*</span></label>
+              <input id="ja-contact" name="contact_email" type="email" required maxlength="160" placeholder="本人確認手順と完了通知を受け取るメールアドレス">
+            </div>
+
+            <div class="field">
+              <label for="ja-household">家族ルームの参加状況</label>
+              <select id="ja-household" name="household_status">
+                <option value="unknown">わからない</option>
+                <option value="none_or_member">ルーム未参加または一般メンバー</option>
+                <option value="solo_owner">1人ルームのオーナー</option>
+                <option value="multi_owner">複数人ルームのオーナー（引継ぎが必要）</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="ja-details">補足情報（任意）</label>
+              <textarea id="ja-details" name="details" maxlength="600" placeholder="ペットの名前やオーナー引継ぎ予定者のニックネームなど、確認に役立つ情報を入力できます。パスワードは絶対に入力しないでください。"></textarea>
+            </div>
+
+            <div class="field field-full">
+              <label class="check-row">
+                <input type="checkbox" name="ack" required>
+                <span>受付のみで即時削除されず、ログイン方法別の本人確認後に完全削除されること、また削除後は復元できないことを理解しました。</span>
+              </label>
+            </div>
+
+            <div class="field field-full actions">
+              <button type="submit" class="btn btn-danger">削除申請を送信する</button>
+              <span class="hint">自動受付に接続できない場合は haruyard.support@gmail.com へのメール代替案内が表示されます。</span>
+            </div>
+          </div>
+          <div class="status-panel" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">削除範囲</span>削除・非識別化・保管例外の対象一覧</h2>
+        <p>非公開の家族ルームでは、参加中のメンバーのみが共有ペットプロフィール（<code class="tech">household_pets</code>）、お庭の状態（<code class="tech">household_yard_state</code>）、アルバムの投稿（<code class="tech">household_album_posts</code>）とコメント（<code class="tech">household_album_comments</code>）、非公開の <code class="tech">family-media</code> バケットに保存されたアルバムのメディアにアクセスできます。</p>
+        <p>個人のお散歩の生GPSルート（ポリライン）は家族ルームのメンバーやその他の利用者には共有しません。家族アルバムの <code class="tech">walk_summary</code> に保存するのは、距離・所要時間・完了状況のみです。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>区分</th>
+                <th>対象データ</th>
+                <th>処理内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag tag-delete">即時完全削除</span></td>
+                <td>アカウント（<code class="tech">auth.users</code>）・セッション、個人プロフィール（<code class="tech">profiles</code>）、お散歩の生GPSルート（<code class="tech">walks.raw_points</code>）、個人メディア（<code class="tech">walk-media/{uid}/</code>・<code class="tech">walk-media/minime/{uid}/</code>）、招待コード・星のタネ、端末ローカルキャッシュ・ウィジェット・通知予約</td>
+                <td>サーバーおよび端末から復元不能な形で完全削除します。オーナー1人だけの家族ルームが解散すると、そのルームの記録と <code class="tech">family-media</code> バケット内の該当ルームのメディアを削除します。</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-anon">家族共有保全・非識別化</span></td>
+                <td>共有のお世話・投薬記録、ペットプロフィール、お庭の状態、アルバムの投稿とコメント、非公開の <code class="tech">family-media</code> メディア、および参照中の共有派生メディア</td>
+                <td>引継ぎ後に元オーナーがアカウントを削除する場合や、一般メンバーがアカウントを削除する場合は、作成者・更新者の識別子（<code class="tech">author_id</code>・<code class="tech">updated_by</code>・<code class="tech">actor_id</code>・<code class="tech">created_by</code>など）を非識別化します。共有記録と非公開の <code class="tech">family-media</code> バケット内の該当ルームのメディアは、残るメンバーのために保持します。 ミニミーなどの共有派生メディアは、残った記録から参照されているファイルを保持します。</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-retain">法令上の保管例外</span></td>
+                <td colspan="2">現在有料決済を提供していないため取引記録の保管例外はなく、法令上の保存義務が生じる場合に限り法定期間保管後、速やかに破棄します。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-badge">処理期限</span>処理の目安と再登録について</h2>
+        <div class="timeline-grid">
+          <div class="timeline-box">
+            <strong>アプリ内削除 · 即時処理</strong>
+            <p>本人再認証と確定後ただちに削除を実行します。ストレージ整理が一時中断された場合も完了まで安全に自動再試行します。</p>
+          </div>
+          <div class="timeline-box">
+            <strong>ウェブ申請 · 本人確認後 7日以内</strong>
+            <p>登録ログイン方法ごとの本人確認が完了した日から <strong>7日以内</strong> に削除を完了し、連絡先メールへ通知します。</p>
+          </div>
+        </div>
+        <p style="margin-top: 14px;">削除完了後のデータ復元はできません。同じソーシャルアカウントで再登録しても、以前の個人データは引き継がれず新規アカウントとして作成されます。施行日：2026年12月26日</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span class="lang-inline" data-lang="ko">© HARU YARD · 하루의 마당 (HARU YARD)</span>
+      <span class="lang-inline" data-lang="en">© HARU YARD</span>
+      <span class="lang-inline" data-lang="ja">© HARU YARD</span>
+    </div>
+    <div>
+      <a data-cross-link="../privacy/" href="../privacy/">
+        <span class="lang-inline" data-lang="ko">개인정보처리방침 보기</span>
+        <span class="lang-inline" data-lang="en">View Privacy Policy</span>
+        <span class="lang-inline" data-lang="ja">プライバシーポリシーを見る</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ENDPOINT = 'https://rvdezclczrbklgjxjipd.supabase.co/functions/v1/request-account-deletion';
+      var SUPPORT_EMAIL = 'haruyard.support@gmail.com';
+
+      var TITLES = {
+        ko: '\uACC4\uC815 \uBC0F \uB370\uC774\uD130 \uC0AD\uC81C \uC548\uB0B4 \u00B7 \uD558\uB8E8\uC758 \uB9C8\uB2F9 (HARU YARD)',
+        en: 'Account & Data Deletion \u00B7 HARU YARD',
+        ja: '\u30A2\u30AB\u30A6\u30F3\u30C8\u3068\u30C7\u30FC\u30BF\u306E\u524A\u9664 \u00B7 HARU YARD'
+      };
+
+      var COPY = {
+        ko: {
+          submitting: '\uC811\uC218 \uC911...',
+          submit: '\uACC4\uC815 \uC0AD\uC81C \uC694\uCCAD \uC811\uC218',
+          invalid: '\uD544\uC218 \uD56D\uBAA9(\uAC00\uC785 \uC815\uBCF4, \uC5F0\uB77D \uC774\uBA54\uC77C, \uD655\uC778 \uCCB4\uD06C)\uC744 \uBAA8\uB450 \uC785\uB825\uD574 \uC8FC\uC138\uC694.',
+          okTitle: '\uC0AD\uC81C \uC694\uCCAD\uC774 \uC811\uC218\uB418\uC5C8\uC2B5\uB2C8\uB2E4',
+          okBody: '\uC811\uC218\uB9CC\uC73C\uB85C \uC989\uC2DC \uC0AD\uC81C\uB418\uC9C0 \uC54A\uC73C\uBA70, \uC785\uB825\uD558\uC2E0 \uC5F0\uB77D \uC774\uBA54\uC77C\uB85C \uAC00\uC785 \uC218\uB2E8\uBCC4 \uBCF8\uC778 \uD655\uC778 \uC548\uB0B4\uB97C \uBCF4\uB0B4 \uB4DC\uB9BD\uB2C8\uB2E4. \uBCF8\uC778 \uD655\uC778 \uC644\uB8CC \uD6C4 7\uC77C \uC774\uB0B4\uC5D0 \uCC98\uB9AC\uB429\uB2C8\uB2E4.',
+          refLabel: '\uC811\uC218 \uBC88\uD638: ',
+          fbTitle: '\uC774\uBA54\uC77C\uB85C \uC0AD\uC81C \uC694\uCCAD\uC744 \uC811\uC218\uD574 \uC8FC\uC138\uC694',
+          fbBody: '\uD604\uC7AC \uC6F9 \uC790\uB3D9 \uC811\uC218 \uC11C\uBC84\uC5D0 \uC5F0\uACB0\uD560 \uC218 \uC5C6\uC5B4 \uC774\uBA54\uC77C \uC811\uC218\uB85C \uC548\uB0B4\uD574 \uB4DC\uB9BD\uB2C8\uB2E4. \uC544\uB798 \uBC84\uD2BC\uC73C\uB85C \uC791\uC131 \uB0B4\uC6A9\uC774 \uCC44\uC6CC\uC9C4 \uBA54\uC77C\uC744 \uBC14\uB85C \uBCF4\uB0B4\uC2DC\uAC70\uB098 \uC694\uC57D\uC744 \uBCF5\uC0AC\uD574 \uC804\uC1A1\uD574 \uC8FC\uC138\uC694. (\uC811\uC218\uB9CC\uC73C\uB85C \uC989\uC2DC \uC0AD\uC81C\uB418\uC9C0 \uC54A\uC73C\uBA70 \uAC00\uC785 \uC218\uB2E8\uBCC4 \uBCF8\uC778 \uD655\uC778 \uD6C4 7\uC77C \uC774\uB0B4 \uCC98\uB9AC)',
+          mailBtn: '\uBA54\uC77C \uC571\uC73C\uB85C \uC694\uCCAD \uBCF4\uB0B4\uAE30',
+          copyBtn: '\uC694\uCCAD \uB0B4\uC6A9 \uBCF5\uC0AC',
+          copied: '\uBCF5\uC0AC\uB418\uC5C8\uC2B5\uB2C8\uB2E4',
+          mailSubject: '[\uD558\uB8E8\uC758 \uB9C8\uB2F9] \uACC4\uC815 \uBC0F \uB370\uC774\uD130 \uC0AD\uC81C \uC694\uCCAD'
+        },
+        en: {
+          submitting: 'Submitting...',
+          submit: 'Submit Deletion Request',
+          invalid: 'Please fill in all required fields (account identifier, valid contact email, and confirmation checkbox).',
+          okTitle: 'Deletion Request Received',
+          okBody: 'Submission alone does not delete your account immediately. We will send provider-specific identity verification instructions to your contact email and complete deletion within 7 days after verification.',
+          refLabel: 'Reference ID: ',
+          fbTitle: 'Please Complete Your Request via Email',
+          fbBody: 'The online request endpoint is currently unavailable. Use the pre-filled email button below or copy the summary and send it to our support email. (Submission alone does not delete immediately; deletion is completed within 7 days after provider-specific verification.)',
+          mailBtn: 'Open Pre-Filled Email',
+          copyBtn: 'Copy Request Summary',
+          copied: 'Copied to clipboard',
+          mailSubject: '[HARU YARD] Account & Data Deletion Request'
+        },
+        ja: {
+          submitting: '\u9001\u4FE1\u4E2D...',
+          submit: '\u524A\u9664\u7533\u8ACB\u3092\u9001\u4FE1\u3059\u308B',
+          invalid: '\u5FC5\u9808\u9805\u76EE\uFF08\u767B\u9332\u60C5\u5831\u30FB\u9023\u7D61\u5148\u30E1\u30FC\u30EB\u30FB\u78BA\u8A8D\u30C1\u30A7\u30C3\u30AF\uFF09\u3092\u3059\u3079\u3066\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002',
+          okTitle: '\u524A\u9664\u7533\u8ACB\u3092\u53D7\u3051\u4ED8\u3051\u307E\u3057\u305F',
+          okBody: '\u53D7\u4ED8\u306E\u307F\u3067\u5373\u6642\u524A\u9664\u3055\u308C\u308B\u3082\u306E\u3067\u306F\u3042\u308A\u307E\u305B\u3093\u3002\u3054\u5165\u529B\u306E\u9023\u7D61\u5148\u30E1\u30FC\u30EB\u3078\u30ED\u30B0\u30A4\u30F3\u65B9\u6CD5\u5225\u306E\u672C\u4EBA\u78BA\u8A8D\u6848\u5185\u3092\u304A\u9001\u308A\u3057\u3001\u78BA\u8A8D\u5B8C\u4E86\u5F8C7\u65E5\u4EE5\u5185\u306B\u51E6\u7406\u3057\u307E\u3059\u3002',
+          refLabel: '\u53D7\u4ED8\u756A\u53F7: ',
+          fbTitle: '\u30E1\u30FC\u30EB\u306B\u3066\u524A\u9664\u7533\u8ACB\u3092\u304A\u9858\u3044\u3057\u307E\u3059',
+          fbBody: '\u73FE\u5728\u30A6\u30A7\u30D6\u81EA\u52D5\u53D7\u4ED8\u30B5\u30FC\u30D0\u30FC\u3078\u63A5\u7D9A\u3067\u304D\u306A\u3044\u305F\u3081\u3001\u30E1\u30FC\u30EB\u3067\u306E\u53D7\u4ED8\u3092\u3054\u6848\u5185\u3057\u307E\u3059\u3002\u4E0B\u306E\u30DC\u30BF\u30F3\u304B\u3089\u5165\u529B\u6E08\u307F\u30E1\u30FC\u30EB\u3092\u9001\u4FE1\u3059\u308B\u304B\u3001\u8981\u7D04\u3092\u30B3\u30D4\u30FC\u3057\u3066\u304A\u9001\u308A\u304F\u3060\u3055\u3044\u3002\uFF08\u53D7\u4ED8\u306E\u307F\u3067\u306F\u5373\u6642\u524A\u9664\u3055\u308C\u305A\u3001\u672C\u4EBA\u78BA\u8A8D\u5F8C7\u65E5\u4EE5\u5185\u306B\u51E6\u7406\u3055\u308C\u307E\u3059\uFF09',
+          mailBtn: '\u30E1\u30FC\u30EB\u30A2\u30D7\u30EA\u3067\u7533\u8ACB\u3092\u9001\u308B',
+          copyBtn: '\u7533\u8ACB\u5185\u5BB9\u3092\u30B3\u30D4\u30FC',
+          copied: '\u30B3\u30D4\u30FC\u3057\u307E\u3057\u305F',
+          mailSubject: '[HARU YARD] \u30A2\u30AB\u30A6\u30F3\u30C8\u30FB\u30C7\u30FC\u30BF\u524A\u9664\u7533\u8ACB'
+        }
+      };
+
+      var KOREAN_NAMES = { ko: '한국어', en: 'Korean', ja: '韓国語' };
+
+      function applyLang(lang, updateUrl) {
+        if (lang !== 'ko' && lang !== 'en' && lang !== 'ja') lang = 'ko';
+        document.documentElement.setAttribute('data-active-lang', lang);
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang];
+
+        var buttons = document.querySelectorAll('[data-set-lang]');
+        for (var i = 0; i < buttons.length; i++) {
+          var buttonLang = buttons[i].getAttribute('data-set-lang');
+          var isCurrent = buttonLang === lang;
+          if (buttonLang === 'ko') buttons[i].textContent = KOREAN_NAMES[lang];
+          buttons[i].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        }
+
+        var crossLinks = document.querySelectorAll('[data-cross-link]');
+        for (var j = 0; j < crossLinks.length; j++) {
+          var base = crossLinks[j].getAttribute('data-cross-link');
+          crossLinks[j].setAttribute('href', lang === 'ko' ? base : base + '?lang=' + lang);
+        }
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', lang);
+          window.history.replaceState(null, '', url.toString());
+        }
+      }
+
+      var initial = document.documentElement.getAttribute('data-active-lang') || 'ko';
+      applyLang(initial, false);
+
+      var btns = document.querySelectorAll('[data-set-lang]');
+      for (var k = 0; k < btns.length; k++) {
+        btns[k].addEventListener('click', function () {
+          applyLang(this.getAttribute('data-set-lang'), true);
+        });
+      }
+
+      function buildSummaryText(payload) {
+        return [
+          'App: HARU YARD (v1.0 RC)',
+          'To: ' + SUPPORT_EMAIL,
+          'Locale: ' + payload.locale,
+          'Provider: ' + payload.provider,
+          'Account Identifier: ' + payload.identifier,
+          'Contact Email: ' + payload.contact_email,
+          'Household Status: ' + payload.household_status,
+          'Notes: ' + (payload.details || '-')
+        ].join('\n');
+      }
+
+      function renderFallback(panel, lang, payload) {
+        var c = COPY[lang];
+        var summary = buildSummaryText(payload);
+        var mailto = 'mailto:' + encodeURIComponent(SUPPORT_EMAIL) +
+          '?subject=' + encodeURIComponent(c.mailSubject) +
+          '&body=' + encodeURIComponent(summary);
+
+        panel.className = 'status-panel visible fallback';
+        panel.textContent = '';
+
+        var h3 = document.createElement('h3');
+        h3.textContent = c.fbTitle;
+        var p = document.createElement('p');
+        p.textContent = c.fbBody;
+        var pre = document.createElement('pre');
+        pre.className = 'fallback-preview';
+        pre.textContent = summary;
+
+        var actions = document.createElement('div');
+        actions.className = 'actions';
+
+        var mailLink = document.createElement('a');
+        mailLink.className = 'btn btn-accent';
+        mailLink.href = mailto;
+        mailLink.textContent = c.mailBtn;
+
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-soft';
+        copyBtn.textContent = c.copyBtn;
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).then(function () {
+              copyBtn.textContent = c.copied;
+            }).catch(function () {});
+          }
+        });
+
+        actions.appendChild(mailLink);
+        actions.appendChild(copyBtn);
+        panel.appendChild(h3);
+        panel.appendChild(p);
+        panel.appendChild(pre);
+        panel.appendChild(actions);
+      }
+
+      function renderSuccess(panel, lang, refId) {
+        var c = COPY[lang];
+        panel.className = 'status-panel visible ok';
+        panel.textContent = '';
+        var h3 = document.createElement('h3');
+        h3.textContent = c.okTitle;
+        var p = document.createElement('p');
+        p.textContent = c.okBody;
+        panel.appendChild(h3);
+        panel.appendChild(p);
+        if (refId) {
+          var pRef = document.createElement('p');
+          pRef.textContent = c.refLabel + refId;
+          panel.appendChild(pRef);
+        }
+      }
+
+      var forms = document.querySelectorAll('.deletion-form');
+      for (var f = 0; f < forms.length; f++) {
+        forms[f].addEventListener('submit', function (event) {
+          event.preventDefault();
+          var form = event.currentTarget;
+          var lang = form.getAttribute('data-form-lang') || 'ko';
+          var c = COPY[lang];
+          var panel = form.querySelector('.status-panel');
+          var submitBtn = form.querySelector('button[type="submit"]');
+
+          var provider = (form.elements.provider.value || '').trim();
+          var identifier = (form.elements.identifier.value || '').trim();
+          var contactEmail = (form.elements.contact_email.value || '').trim();
+          var householdStatus = (form.elements.household_status.value || 'unknown').trim();
+          var details = (form.elements.details.value || '').trim();
+          var ack = !!form.elements.ack.checked;
+
+          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail);
+          if (!identifier || !emailOk || !ack) {
+            panel.className = 'status-panel visible fallback';
+            panel.textContent = '';
+            var pErr = document.createElement('p');
+            pErr.textContent = c.invalid;
+            panel.appendChild(pErr);
+            return;
+          }
+
+          var payload = {
+            provider: provider,
+            identifier: identifier,
+            contact_email: contactEmail,
+            household_status: householdStatus,
+            details: details,
+            locale: lang,
+            source: 'public_web_delete_page'
+          };
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = c.submitting;
+
+          var controller = typeof AbortController === 'function' ? new AbortController() : null;
+          var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+
+          fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          }).then(function (res) {
+            if (timer) clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json().catch(function () { return {}; });
+          }).then(function (data) {
+            renderSuccess(panel, lang, data && (data.request_id || data.id || ''));
+          }).catch(function () {
+            if (timer) clearTimeout(timer);
+            renderFallback(panel, lang, payload);
+          }).finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = c.submit;
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
