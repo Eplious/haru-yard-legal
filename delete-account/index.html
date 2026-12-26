@@ -236,7 +236,7 @@
     }
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.68fr) minmax(0, 1.12fr) minmax(242px, 1.25fr);
       gap: 12px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
@@ -246,6 +246,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
+      min-width: 0;
     }
     .meta-label {
       display: block;
@@ -260,6 +261,11 @@
       font-size: 14.5px;
       font-weight: 600;
       color: var(--ink);
+    }
+    .meta-value-email {
+      font-size: 13.5px;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
     }
 
     /* Section Card */
@@ -556,10 +562,15 @@
       flex-wrap: wrap;
     }
 
+    @media (max-width: 880px) {
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 680px) {
       .form-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
+      .meta-grid { grid-template-columns: 1fr; }
+      .meta-value-email { white-space: normal; overflow-wrap: anywhere; }
       .topbar-inner { padding: 10px 14px; }
       .shell { padding: 18px 14px 48px; }
       .hero { padding: 22px 18px; }
@@ -613,7 +624,7 @@
     <!-- ==================== KOREAN (KO) ==================== -->
     <div class="lang-block" data-lang="ko">
       <section class="hero">
-        <span class="eyebrow">하루의 마당 · HARU YARD 공식 삭제 안내 · v1.0 RC</span>
+        <span class="eyebrow">하루의 마당 · HARU YARD 공식 삭제 안내 · v1.0 RC2</span>
         <h1>하루의 마당 · HARU YARD 계정 및 데이터 삭제</h1>
         <p class="lead">
           앱을 설치한 상태라면 앱 안에서 즉시 계정과 개인 데이터를 삭제할 수 있으며,
@@ -634,7 +645,7 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">지원 이메일</span>
-            <span class="meta-value">haruyard.support@gmail.com</span>
+            <span class="meta-value meta-value-email">haruyard.support@gmail.com</span>
           </div>
         </div>
       </section>
@@ -653,7 +664,7 @@
           <li>삭제 범위와 복구 불가 안내를 확인하고 최종 삭제를 확정합니다.</li>
         </ol>
         <div class="callout callout-amber">
-          <strong>계정 삭제와 공유 데이터</strong> 다인 가족방 방장은 다른 구성원에게 방장 권한을 승계한 뒤 계정을 삭제할 수 있습니다. 일반 구성원이 계정을 삭제하지 않고 가족방에서 나가면(<code class="tech">haru_leave_household</code>) 방에 접근할 수 없게 되며, 기존 공유 기록과 미디어는 남습니다.
+          <strong>“하나의 집” 퇴장(방 나가기·강퇴) vs 계정 영구 삭제:</strong> 다인 가족방 방장은 다른 구성원에게 방장 권한을 승계한 뒤 계정을 삭제할 수 있습니다. 일반 구성원이 계정을 삭제하지 않고 가족방에서 나가거나(<code class="tech">haru_leave_household</code>) 방장에 의해 강퇴되면, 나간 구성원은 <strong>즉시 가족방 열람·쓰기가 불가</strong>해지고 <strong>이후 신규 산책 자동 공유가 중단</strong>되며, <strong>실시간 프로필 사진(<code class="tech">user-avatars</code>) 연동만 즉시 중단</strong>되어 남은 방에서는 이니셜로 표시됩니다. 이미 가족방에 동의·공유 확정된 과거 기록(돌봄·앨범·건강·체중·산책 기록 및 이미 공유 확정된 산책 지도 경로)은 “하나의 집” 기록으로서 남은 가족방에 유지됩니다(공유 전·재직 중 본인이 직접 삭제·철회 가능).
         </div>
       </section>
 
@@ -719,8 +730,8 @@
 
       <section class="card">
         <h2><span class="step-badge">삭제 범위</span>삭제·비식별화 및 보관 예외 항목</h2>
-        <p>비공개 가족방의 공용 반려동물 프로필(<code class="tech">household_pets</code>), 마당 상태(<code class="tech">household_yard_state</code>), 앨범 게시물(<code class="tech">household_album_posts</code>)과 댓글(<code class="tech">household_album_comments</code>), 비공개 <code class="tech">family-media</code> 버킷에 보관되는 앨범 미디어는 그 방의 현재 구성원에게만 공유됩니다.</p>
-        <p>개인 산책 GPS 원본 경로(폴리라인)는 가족방 구성원이나 다른 사람에게 공유하지 않습니다. 가족 앨범의 <code class="tech">walk_summary</code>에는 거리·소요 시간·완료 여부만 저장합니다.</p>
+        <p>초대받은 비공개 가족방의 공용 반려동물 프로필(<code class="tech">household_pets</code>), 마당 상태(<code class="tech">household_yard_state</code>), 앨범 게시물(<code class="tech">household_album_posts</code>)과 댓글(<code class="tech">household_album_comments</code>), 비공개 <code class="tech">family-media</code> 버킷의 앨범 미디어(원본 촬영일·EXIF 위치정보 제거)는 그 방의 현재 구성원에게만 공유됩니다.</p>
+        <p>비공개 가족방에서 사용자의 명시적 동의가 있는 경우 과거·향후 돌봄·앨범·건강 일정·체중·산책 요약(날짜·거리·시간·공공장소명) 및 산책 지도 경로(GPS 경로)를 공유할 수 있습니다(원본 <code class="tech">walks.raw_points</code>는 본인 소유 유지, <code class="tech">is_public=false</code>). <strong>방 나가기·방장 강퇴 시</strong>에는 나간 구성원의 가족방 열람·쓰기와 이후 신규 산책 자동 공유·실시간 프로필 사진(<code class="tech">user-avatars</code>) 연동이 즉시 중단(남은 방은 이니셜 표시)되며 이미 공유 확정된 과거 기록과 산책 지도 경로는 남은 집에 유지됩니다. 반면 <strong>계정 영구 삭제(회원탈퇴) 시</strong>에는 본인 원시 GPS 경로·가족방 산책 지도 경로 연결·프로필 사진·공유 동의·이관 원장이 영구 삭제되고, 공용 돌봄·앨범·건강·체중·산책 요약만 작성자 익명화(<code class="tech">00000000-...</code>)로 보존됩니다.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -733,13 +744,13 @@
             <tbody>
               <tr>
                 <td><span class="tag tag-delete">즉시 영구 삭제</span></td>
-                <td>계정(<code class="tech">auth.users</code>)·세션, 개인 프로필(<code class="tech">profiles</code>), 개인 산책 원좌표(<code class="tech">walks.raw_points</code>), 개인 미디어(<code class="tech">walk-media/{uid}/</code>·<code class="tech">walk-media/minime/{uid}/</code>), 초대 코드·별씨앗, 기기 로컬 캐시·위젯·예약 알림</td>
-                <td>복구할 수 없도록 서버 및 기기에서 영구 삭제합니다. 방장 혼자 쓰는 가족방이 해산되면 해당 방의 기록과 <code class="tech">family-media</code> 버킷에 있는 해당 방의 미디어를 삭제합니다.</td>
+                <td>계정(<code class="tech">auth.users</code>)·세션, 개인 프로필(<code class="tech">profiles</code>), 본인 프로필 사진(<code class="tech">user-avatars</code> 비공개 버킷), 본인 원시 GPS 경로(<code class="tech">walks.raw_points</code>), <strong>가족방 산책 지도 경로 연결</strong>, 가족 공유 동의 기록 및 이관 원장, 개인 미디어(<code class="tech">walk-media/{uid}/</code>·<code class="tech">walk-media/minime/{uid}/</code>), 초대 코드·별씨앗, 기기 로컬 캐시·위젯·예약 알림</td>
+                <td>계정 영구 삭제(회원탈퇴) 시 복구할 수 없도록 서버 및 기기에서 영구 삭제합니다. 방장 혼자 쓰는 가족방이 해산되면 해당 방의 기록과 <code class="tech">family-media</code> 버킷에 있는 해당 방의 미디어를 삭제합니다.</td>
               </tr>
               <tr>
                 <td><span class="tag tag-anon">가족방 공용 보존 · 비식별화</span></td>
-                <td>공용 돌봄·투약 기록, 반려동물 프로필, 마당 상태, 앨범 게시물과 댓글, 비공개 <code class="tech">family-media</code> 미디어 및 참조 중인 공유 파생 미디어</td>
-                <td>방장 승계 후 기존 방장의 계정을 삭제하거나 일반 구성원의 계정을 삭제하면 작성자·수정자 식별자(<code class="tech">author_id</code>·<code class="tech">updated_by</code>·<code class="tech">actor_id</code>·<code class="tech">created_by</code> 등)를 비식별화합니다. 남은 가족을 위해 공유 기록과 해당 방의 비공개 <code class="tech">family-media</code> 미디어를 보존합니다. 미니미 등 공유 파생 미디어는 남은 기록에서 참조 중인 파일을 보존합니다.</td>
+                <td>공용 돌봄·앨범·건강·투약·체중 기록, <strong>산책 요약(날짜·거리·시간·공공장소명)</strong>, 반려동물 프로필, 마당 상태, 앨범 댓글, 비공개 <code class="tech">family-media</code> 미디어 및 참조 중인 공유 파생 미디어</td>
+                <td>방장 승계 후 기존 방장의 계정을 삭제하거나 일반 구성원의 계정을 영구 삭제하면, 산책 지도 경로 연결은 영구 삭제되고 공용 돌봄·앨범·건강·체중·산책 요약만 작성자·수정자 식별자(<code class="tech">author_id</code>·<code class="tech">updated_by</code>·<code class="tech">actor_id</code>·<code class="tech">created_by</code> 등)를 익명화(<code class="tech">00000000-...</code>)하여 남은 가족방에 보존합니다. 해당 방의 비공개 <code class="tech">family-media</code> 미디어와 남은 기록에서 참조 중인 미니미 등 공유 파생 미디어도 함께 보존됩니다.</td>
               </tr>
               <tr>
                 <td><span class="tag tag-retain">법령상 보관 예외</span></td>
@@ -769,7 +780,7 @@
     <!-- ==================== ENGLISH (EN) ==================== -->
     <div class="lang-block" data-lang="en">
       <section class="hero">
-        <span class="eyebrow">HARU YARD Official Deletion Guide · v1.0 RC</span>
+        <span class="eyebrow">HARU YARD Official Deletion Guide · v1.0 RC2</span>
         <h1>HARU YARD Account &amp; Data Deletion</h1>
         <p class="lead">
           You can permanently delete your account and personal data immediately inside the HARU YARD app,
@@ -790,7 +801,7 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">Support Email</span>
-            <span class="meta-value">haruyard.support@gmail.com</span>
+            <span class="meta-value meta-value-email">haruyard.support@gmail.com</span>
           </div>
         </div>
       </section>
@@ -809,7 +820,7 @@
           <li>Review the deletion scope and confirm permanent deletion.</li>
         </ol>
         <div class="callout callout-amber">
-          <strong>Account deletion and shared data</strong> The owner of a multi-member room must transfer ownership to another member before deleting their account. When a regular member leaves a family room without deleting their account (<code class="tech">haru_leave_household</code>), they lose access to the room. Existing shared records and media remain.
+          <strong>“One Home” Exit (Leave / Removal) vs. Permanent Account Deletion:</strong> The owner of a multi-member room must transfer ownership to another member before deleting their account. When a regular member leaves a family room without deleting their account (<code class="tech">haru_leave_household</code>) or is removed by the owner, the departed member <strong>immediately loses read and write access</strong>, <strong>future walk auto-sharing stops</strong>, and <strong>only live profile photo (<code class="tech">user-avatars</code>) sync stops immediately</strong> (the remaining room shows initials instead). Past records already consented and shared with the room (care logs, album photos, health schedules, weight logs, walk records, and already confirmed shared walk map routes) remain in the room as shared “one home” history (you may delete or withdraw items before sharing or while still a member).
         </div>
       </section>
 
@@ -875,8 +886,8 @@
 
       <section class="card">
         <h2><span class="step-badge">Data Scope</span>What Is Deleted, Anonymized, or Retained</h2>
-        <p>Only current members of a private family room can access its shared pet profiles (<code class="tech">household_pets</code>), yard state (<code class="tech">household_yard_state</code>), album posts (<code class="tech">household_album_posts</code>) and comments (<code class="tech">household_album_comments</code>), and album media in the private <code class="tech">family-media</code> bucket.</p>
-        <p>Your raw GPS walk route (polyline) is never shared with family room members or anyone else. The family album’s <code class="tech">walk_summary</code> stores only distance, duration, and completion status.</p>
+        <p>Only current members of an invite-only private family room can access its shared pet profiles (<code class="tech">household_pets</code>), yard state (<code class="tech">household_yard_state</code>), album posts (<code class="tech">household_album_posts</code>) and comments (<code class="tech">household_album_comments</code>), and album media in the private <code class="tech">family-media</code> bucket (original capture date and EXIF location metadata are removed on upload).</p>
+        <p>With your explicit consent inside a private family room, past and future care logs, album photos, health schedules, weight logs, walk summaries (date, distance, duration, public place name), and walk map routes (GPS routes) may be shared with the room (original <code class="tech">walks.raw_points</code> stays owned by you, <code class="tech">is_public=false</code>). <strong>On leaving or removal by the owner:</strong> the departed member immediately loses read/write access, future walk auto-sharing stops, and live profile photo (<code class="tech">user-avatars</code>) sync stops (remaining room displays initials), while already confirmed shared past records and walk map routes remain in the home. <strong>On permanent account deletion:</strong> your raw GPS routes, family room walk map route links, user profile photo, sharing consents, and transfer/migration ledger are permanently deleted, and only shared care logs, album posts, health schedules, weight logs, and walk summaries remain anonymized (<code class="tech">00000000-...</code>).</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -889,13 +900,13 @@
             <tbody>
               <tr>
                 <td><span class="tag tag-delete">Deleted Permanently</span></td>
-                <td>Account (<code class="tech">auth.users</code>) &amp; sessions, personal profile (<code class="tech">profiles</code>), raw GPS walk routes (<code class="tech">walks.raw_points</code>), personal media (<code class="tech">walk-media/{uid}/</code>, <code class="tech">walk-media/minime/{uid}/</code>), invites, star seeds, and account-scoped local device cache, widgets, and alarms</td>
-                <td>Irreversibly removed from server storage and local device storage. When a solo family room is dissolved, its records and its media in the <code class="tech">family-media</code> bucket are deleted.</td>
+                <td>Account (<code class="tech">auth.users</code>) &amp; sessions, personal profile (<code class="tech">profiles</code>), your user profile photo (<code class="tech">user-avatars</code> private bucket), raw GPS walk routes (<code class="tech">walks.raw_points</code>), <strong>family room walk map route links</strong>, family sharing consents &amp; transfer/migration ledger, personal media (<code class="tech">walk-media/{uid}/</code>, <code class="tech">walk-media/minime/{uid}/</code>), invites, star seeds, and account-scoped local device cache, widgets, and alarms</td>
+                <td>Irreversibly removed from server storage and local device storage upon permanent account deletion. When a solo family room is dissolved, its records and its media in the <code class="tech">family-media</code> bucket are deleted.</td>
               </tr>
               <tr>
                 <td><span class="tag tag-anon">Shared Preservation &amp; Anonymization</span></td>
-                <td>Shared care and medication records, pet profiles, yard state, album posts and comments, private <code class="tech">family-media</code> media, and shared derived media still in use</td>
-                <td>When a former owner or regular member deletes their account, author and editor identifiers (including <code class="tech">author_id</code>, <code class="tech">updated_by</code>, <code class="tech">actor_id</code>, and <code class="tech">created_by</code>) are anonymized. Shared records and the room’s media in the private <code class="tech">family-media</code> bucket remain available to the remaining members. Shared derived media, such as Mini-Me assets, is kept when it is still referenced by surviving records.</td>
+                <td>Shared care, album, health, medication, and weight records, <strong>walk summaries (date, distance, duration, public place name)</strong>, pet profiles, yard state, album comments, private <code class="tech">family-media</code> media, and shared derived media still in use</td>
+                <td>When a former owner or regular member permanently deletes their account, walk map route links are permanently deleted and only shared care, album, health, weight, and walk summary records remain for the remaining members with author and editor identifiers (<code class="tech">author_id</code>, <code class="tech">updated_by</code>, <code class="tech">actor_id</code>, <code class="tech">created_by</code>, etc.) anonymized to <code class="tech">00000000-...</code>. The room’s private <code class="tech">family-media</code> media and shared derived media (such as Mini-Me assets) still referenced by surviving records are preserved.</td>
               </tr>
               <tr>
                 <td><span class="tag tag-retain">Statutory retention exceptions</span></td>
@@ -918,14 +929,14 @@
             <p>Completed within <strong>7 days</strong> after provider-specific identity verification (Kakao, NAVER, Google, or Email), followed by email confirmation.</p>
           </div>
         </div>
-        <p style="margin-top: 14px;">Deleted accounts and personal data cannot be recovered. Signing up again with the same social provider creates a fresh account with no prior personal history. Effective date: December 26, 2026</p>
+        <p style="margin-top: 14px;">Deleted accounts and personal data cannot be recovered. Signing up again with the same social provider creates a fresh account with no prior personal history. Effective date: 2026-12-26</p>
       </section>
     </div>
 
     <!-- ==================== JAPANESE (JA) ==================== -->
     <div class="lang-block" data-lang="ja">
       <section class="hero">
-        <span class="eyebrow">HARU YARD 公式アカウント削除案内 · v1.0 RC</span>
+        <span class="eyebrow">HARU YARD 公式アカウント削除案内 · v1.0 RC2</span>
         <h1>HARU YARD アカウントとデータの削除</h1>
         <p class="lead">
           アプリをインストール済みの場合はアプリ内から即時削除できます。
@@ -946,7 +957,7 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">サポートメール</span>
-            <span class="meta-value">haruyard.support@gmail.com</span>
+            <span class="meta-value meta-value-email">haruyard.support@gmail.com</span>
           </div>
         </div>
       </section>
@@ -965,7 +976,7 @@
           <li>削除対象と復元不可の注意事項を確認のうえ、削除を確定します。</li>
         </ol>
         <div class="callout callout-amber">
-          <strong>アカウント削除と共有データ</strong> 複数人の家族ルームのオーナーは、アカウント削除前に別のメンバーへ権限を引き継ぐ必要があります。 一般メンバーがアカウントを削除せず家族ルームから退出すると（<code class="tech">haru_leave_household</code>）、ルームへのアクセス権を失い、共有記録とメディアは残ります。
+          <strong>「ひとつの家」退出（ルーム退出・強制退出）とアカウント完全削除の違い：</strong>複数人の家族ルームのオーナーは、アカウント削除前に別のメンバーへ権限を引き継ぐ必要があります。一般メンバーがアカウントを削除せず家族ルームから退出した場合（<code class="tech">haru_leave_household</code>）やオーナーに強制退出された場合、退出したメンバーは<strong>即時に家族ルームの閲覧・書き込み不可</strong>となり、<strong>以降の新規お散歩自動共有が停止</strong>され、<strong>リアルタイムのプロフィール写真（<code class="tech">user-avatars</code>）連携のみ即時停止</strong>されます（残るルームではイニシャル表示）。すでに家族ルームへ同意・共有確定済みの過去記録（お世話・アルバム・健康・体重・お散歩記録およびすでに共有確定したお散歩地図ルート）は「ひとつの家」の記録として残る家族ルームに保持されます（共有前・在籍中はご自身で削除・撤回可能）。
         </div>
       </section>
 
@@ -1031,8 +1042,8 @@
 
       <section class="card">
         <h2><span class="step-badge">削除範囲</span>削除・非識別化・保管例外の対象一覧</h2>
-        <p>非公開の家族ルームでは、参加中のメンバーのみが共有ペットプロフィール（<code class="tech">household_pets</code>）、お庭の状態（<code class="tech">household_yard_state</code>）、アルバムの投稿（<code class="tech">household_album_posts</code>）とコメント（<code class="tech">household_album_comments</code>）、非公開の <code class="tech">family-media</code> バケットに保存されたアルバムのメディアにアクセスできます。</p>
-        <p>個人のお散歩の生GPSルート（ポリライン）は家族ルームのメンバーやその他の利用者には共有しません。家族アルバムの <code class="tech">walk_summary</code> に保存するのは、距離・所要時間・完了状況のみです。</p>
+        <p>招待制の非公開家族ルームでは、参加中のメンバーのみが共有ペットプロフィール（<code class="tech">household_pets</code>）、お庭の状態（<code class="tech">household_yard_state</code>）、アルバムの投稿（<code class="tech">household_album_posts</code>）とコメント（<code class="tech">household_album_comments</code>）、非公開の <code class="tech">family-media</code> バケット内のアルバムメディア（元の撮影日・EXIF位置情報を除去）にアクセスできます。</p>
+        <p>非公開家族ルームで利用者の明示的同意がある場合、過去・今後のお世話・アルバム・健康予定・体重・お散歩概要（日付・距離・時間・公共場所名）およびお散歩地図ルート（GPSルート）を共有できます（原本の <code class="tech">walks.raw_points</code> は本人所有を維持、<code class="tech">is_public=false</code>）。<strong>ルーム退出・オーナーによる強制退出時</strong>は退出メンバーの閲覧・書き込みと以降の新規お散歩自動共有・リアルタイムのプロフィール写真（<code class="tech">user-avatars</code>）連携が即時停止（残るルームではイニシャル表示）となり、すでに共有確定済みの過去記録とお散歩地図ルートは残る家に保持されます。一方、<strong>アカウント完全削除（退会）時</strong>はご本人の生GPSルート・家族ルームのお散歩地図ルート連携・プロフィール写真・共有同意・移行台帳が完全削除され、共有のお世話・アルバム・健康・体重・お散歩概要のみ作成者匿名化（<code class="tech">00000000-...</code>）で保持されます。</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1045,13 +1056,13 @@
             <tbody>
               <tr>
                 <td><span class="tag tag-delete">即時完全削除</span></td>
-                <td>アカウント（<code class="tech">auth.users</code>）・セッション、個人プロフィール（<code class="tech">profiles</code>）、お散歩の生GPSルート（<code class="tech">walks.raw_points</code>）、個人メディア（<code class="tech">walk-media/{uid}/</code>・<code class="tech">walk-media/minime/{uid}/</code>）、招待コード・星のタネ、端末ローカルキャッシュ・ウィジェット・通知予約</td>
-                <td>サーバーおよび端末から復元不能な形で完全削除します。オーナー1人だけの家族ルームが解散すると、そのルームの記録と <code class="tech">family-media</code> バケット内の該当ルームのメディアを削除します。</td>
+                <td>アカウント（<code class="tech">auth.users</code>）・セッション、個人プロフィール（<code class="tech">profiles</code>）、ご本人のプロフィール写真（<code class="tech">user-avatars</code> 非公開バケット）、ご本人の生GPSルート（<code class="tech">walks.raw_points</code>）、<strong>家族ルームのお散歩地図ルート連携</strong>、家族共有の同意記録・移行台帳、個人メディア（<code class="tech">walk-media/{uid}/</code>・<code class="tech">walk-media/minime/{uid}/</code>）、招待コード・星のタネ、端末ローカルキャッシュ・ウィジェット・通知予約</td>
+                <td>アカウント完全削除（退会）時にサーバーおよび端末から復元不能な形で完全削除します。オーナー1人だけの家族ルームが解散すると、そのルームの記録と <code class="tech">family-media</code> バケット内の該当ルームのメディアを削除します。</td>
               </tr>
               <tr>
                 <td><span class="tag tag-anon">家族共有保全・非識別化</span></td>
-                <td>共有のお世話・投薬記録、ペットプロフィール、お庭の状態、アルバムの投稿とコメント、非公開の <code class="tech">family-media</code> メディア、および参照中の共有派生メディア</td>
-                <td>引継ぎ後に元オーナーがアカウントを削除する場合や、一般メンバーがアカウントを削除する場合は、作成者・更新者の識別子（<code class="tech">author_id</code>・<code class="tech">updated_by</code>・<code class="tech">actor_id</code>・<code class="tech">created_by</code>など）を非識別化します。共有記録と非公開の <code class="tech">family-media</code> バケット内の該当ルームのメディアは、残るメンバーのために保持します。 ミニミーなどの共有派生メディアは、残った記録から参照されているファイルを保持します。</td>
+                <td>共有のお世話・アルバム・健康・投薬・体重記録、<strong>お散歩概要（日付・距離・時間・公共場所名）</strong>、ペットプロフィール、お庭の状態、アルバムコメント、非公開の <code class="tech">family-media</code> メディア、および参照中の共有派生メディア</td>
+                <td>引継ぎ後に元オーナーがアカウントを削除する場合や一般メンバーがアカウントを完全削除する場合、お散歩地図ルート連携は完全削除され、共有のお世話・アルバム・健康・体重・お散歩概要のみ作成者・更新者の識別子（<code class="tech">author_id</code>・<code class="tech">updated_by</code>・<code class="tech">actor_id</code>・<code class="tech">created_by</code>など）を匿名化（<code class="tech">00000000-...</code>）して残るメンバーのために保持します。該当ルームの非公開 <code class="tech">family-media</code> メディアおよび残った記録から参照中のミニミー等の共有派生メディアも保持します。</td>
               </tr>
               <tr>
                 <td><span class="tag tag-retain">法令上の保管例外</span></td>
@@ -1074,7 +1085,7 @@
             <p>登録ログイン方法ごとの本人確認が完了した日から <strong>7日以内</strong> に削除を完了し、連絡先メールへ通知します。</p>
           </div>
         </div>
-        <p style="margin-top: 14px;">削除完了後のデータ復元はできません。同じソーシャルアカウントで再登録しても、以前の個人データは引き継がれず新規アカウントとして作成されます。施行日：2026年12月26日</p>
+        <p style="margin-top: 14px;">削除完了後のデータ復元はできません。同じソーシャルアカウントで再登録しても、以前の個人データは引き継がれず新規アカウントとして作成されます。施行日：2026-12-26</p>
       </section>
     </div>
   </main>
@@ -1191,7 +1202,7 @@
 
       function buildSummaryText(payload) {
         return [
-          'App: HARU YARD (v1.0 RC)',
+          'App: HARU YARD (v1.0 RC2)',
           'To: ' + SUPPORT_EMAIL,
           'Locale: ' + payload.locale,
           'Provider: ' + payload.provider,
