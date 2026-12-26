@@ -1,1 +1,990 @@
+<!DOCTYPE html>
+<html lang="ko" data-active-lang="ko" data-code-state="missing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>가족방 초대 · 하루의 마당 (HARU YARD)</title>
+  <meta name="description" content="HARU YARD Family Room Invite Landing Page (KO/EN/JA)">
+  <style>
+    :root {
+      --bg: #F6F6F4;
+      --surface: #FFFFFF;
+      --surface-alt: #EFEFEA;
+      --border: #E2E2DA;
+      --border-strong: #C9C9BE;
+      --ink: #1A1C19;
+      --ink-2: #444943;
+      --muted: #575C56;
+      --accent: #335037;
+      --accent-hover: #263E29;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E5EFE4;
+      --accent-soft-ink: #233C26;
+      --amber-soft: #FDF3DE;
+      --amber-ink: #6B3F05;
+      --info-soft: #EBF1F6;
+      --info-ink: #1E425D;
+      --danger-soft: #FCEEEC;
+      --danger-ink: #8A201D;
+      --shadow: 0 1px 2px rgba(20, 24, 20, 0.04), 0 8px 24px rgba(20, 24, 20, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Yu Gothic UI", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
 
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111213;
+        --surface: #1A1C1E;
+        --surface-alt: #232629;
+        --border: #2E3237;
+        --border-strong: #434950;
+        --ink: #F2F4F3;
+        --ink-2: #C7CDC9;
+        --muted: #A1A8A3;
+        --accent: #8EC696;
+        --accent-hover: #A4D5AB;
+        --accent-ink: #0E1B10;
+        --accent-soft: #1B2E20;
+        --accent-soft-ink: #B7E4BD;
+        --amber-soft: #2C2416;
+        --amber-ink: #F4CB83;
+        --info-soft: #1B2732;
+        --info-ink: #AED0EB;
+        --danger-soft: #331C1C;
+        --danger-ink: #F8B4B0;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* Language visibility */
+    .lang-block { display: none; }
+    html[data-active-lang="ko"] .lang-block[data-lang="ko"],
+    html[data-active-lang="en"] .lang-block[data-lang="en"],
+    html[data-active-lang="ja"] .lang-block[data-lang="ja"] { display: block; }
+    .lang-inline { display: none; }
+    html[data-active-lang="ko"] .lang-inline[data-lang="ko"],
+    html[data-active-lang="en"] .lang-inline[data-lang="en"],
+    html[data-active-lang="ja"] .lang-inline[data-lang="ja"] { display: inline; }
+
+    /* Code state visibility */
+    .state-valid, .state-empty, .msg-missing, .msg-invalid { display: none; }
+    html[data-code-state="valid"] .state-valid { display: block; }
+    html[data-code-state="missing"] .state-empty,
+    html[data-code-state="invalid"] .state-empty { display: block; }
+    html[data-code-state="missing"] .msg-missing { display: block; }
+    html[data-code-state="invalid"] .msg-invalid { display: block; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      min-height: 34px;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 36px;
+    }
+    .nav-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    /* Main Shell */
+    .shell {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-center {
+      text-align: center;
+    }
+    .emblem {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .emblem-muted {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      margin-bottom: 12px;
+    }
+    .eyebrow-amber {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(23px, 4.5vw, 30px);
+      line-height: 1.26;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17.5px;
+      line-height: 1.38;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 auto 22px;
+      font-size: 15.5px;
+      color: var(--ink-2);
+      max-width: 44ch;
+    }
+
+    /* Invite Code Display */
+    .code-box {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin: 0 auto 20px;
+    }
+    .code-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .code-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(28px, 7vw, 36px);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+      color: var(--ink);
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    .code-note {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* CTA Stack */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 16px;
+      min-height: 52px;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .copy-feedback {
+      min-height: 22px;
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .scheme-alt {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Path Box & Steps */
+    .path-box {
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 12px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .path-arrow { opacity: 0.7; font-weight: 400; }
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink-2);
+      font-size: 14.5px;
+    }
+    .steps li { margin-bottom: 7px; }
+    .steps li:last-child { margin-bottom: 0; }
+    .steps strong { color: var(--ink); }
+
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.58;
+    }
+    .callout-info {
+      background: var(--info-soft);
+      color: var(--info-ink);
+      border-left: 4px solid var(--info-ink);
+    }
+    .callout-amber {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      border-left: 4px solid var(--amber-ink);
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 18px 20px 38px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 10px 14px; }
+      .shell { padding: 20px 14px 44px; }
+      .card { padding: 22px 18px; }
+      .lang-btn { padding: 6px 10px; font-size: 12.5px; }
+    }
+  </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('lang') || '').toLowerCase();
+      var lang = (q === 'en' || q === 'ja' || q === 'ko') ? q : 'ko';
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="HARU YARD">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="7.5" cy="9.5" r="2.2"></circle>
+            <circle cx="12" cy="7.2" r="2.2"></circle>
+            <circle cx="16.5" cy="9.5" r="2.2"></circle>
+            <path d="M12 12c-3.1 0-5.4 2.1-5.4 4.6 0 1.6 1.3 2.9 3 2.9 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-2.9 0-2.5-2.3-4.6-5.4-4.6z"></path>
+          </svg>
+        </span>
+        <span class="lang-inline" data-lang="ko">하루의 마당 · HARU YARD</span>
+        <span class="lang-inline" data-lang="en">HARU YARD</span>
+        <span class="lang-inline" data-lang="ja">HARU YARD</span>
+      </a>
+
+      <div class="topbar-controls">
+        <a class="nav-pill" data-cross-link="../privacy/" href="../privacy/">
+          <span class="lang-inline" data-lang="ko">개인정보처리방침</span>
+          <span class="lang-inline" data-lang="en">Privacy Policy</span>
+          <span class="lang-inline" data-lang="ja">プライバシーポリシー</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- ==================== KOREAN (KO) ==================== -->
+    <div class="lang-block" data-lang="ko">
+      <div class="state-valid">
+        <section class="card card-center">
+          <div class="emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9.5" r="2.2"></circle>
+              <circle cx="12" cy="7.2" r="2.2"></circle>
+              <circle cx="16.5" cy="9.5" r="2.2"></circle>
+              <path d="M12 12c-3.1 0-5.4 2.1-5.4 4.6 0 1.6 1.3 2.9 3 2.9 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-2.9 0-2.5-2.3-4.6-5.4-4.6z"></path>
+            </svg>
+          </div>
+          <span class="eyebrow">가족방 초대 · HARU YARD</span>
+          <h1>가족 돌봄방에 초대되었어요</h1>
+          <p class="lead">
+            아래 버튼을 눌러 하루의 마당 앱을 열면 초대 코드가 자동으로 연결됩니다.
+          </p>
+
+          <div class="code-box" aria-label="초대 코드">
+            <span class="code-label">초대 코드</span>
+            <span class="code-value" data-invite-code></span>
+            <p class="code-note">초대 코드는 링크의 # 영역에 담겨 웹 서버 로그에 기록되지 않습니다.</p>
+          </div>
+
+          <div class="cta-stack">
+            <a class="btn btn-primary" data-open-app href="#">HARU YARD 앱 열기</a>
+            <button type="button" class="btn btn-secondary" data-copy-code>초대 코드 복사</button>
+          </div>
+          <p class="copy-feedback" data-copy-status role="status" aria-live="polite"></p>
+          <p class="scheme-alt">
+            직접 실행이 안 되면 <a data-scheme-link href="#">haruwalk:// 앱 링크로 열기</a>를 눌러 보세요.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>앱이 설치되어 있지 않거나 자동으로 열리지 않나요?</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-2); font-size: 14.5px;">
+            위에서 초대 코드를 복사한 뒤 앱 안에서 직접 합류할 수 있습니다.
+          </p>
+          <div class="path-box" aria-label="수동 가족방 참여 경로">
+            <span>마이</span><span class="path-arrow">→</span>
+            <span>가족 구성원 · 초대 관리</span><span class="path-arrow">→</span>
+            <span>가족방 참여</span>
+          </div>
+          <ol class="steps">
+            <li><strong>초대 코드 복사</strong> 버튼을 눌러 8자리 코드를 복사합니다.</li>
+            <li><strong>하루의 마당 (HARU YARD)</strong> 앱을 설치하고 로그인합니다.</li>
+            <li>앱 하단 <strong>마이 → 가족 구성원 · 초대 관리 → 가족방 참여</strong>에서 코드를 입력합니다.</li>
+          </ol>
+          <div class="callout callout-info">
+            가족방 기록 공유 범위와 위치정보 보호 기준은 <a data-cross-link="../privacy/" href="../privacy/">개인정보처리방침</a>에서 확인할 수 있습니다.
+          </div>
+        </section>
+      </div>
+
+      <div class="state-empty">
+        <section class="card card-center">
+          <div class="emblem emblem-muted" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9.5" r="2.2"></circle>
+              <circle cx="12" cy="7.2" r="2.2"></circle>
+              <circle cx="16.5" cy="9.5" r="2.2"></circle>
+              <path d="M12 12c-3.1 0-5.4 2.1-5.4 4.6 0 1.6 1.3 2.9 3 2.9 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-2.9 0-2.5-2.3-4.6-5.4-4.6z"></path>
+            </svg>
+          </div>
+          <span class="eyebrow eyebrow-amber">초대 링크 확인 필요</span>
+          <div class="msg-missing">
+            <h1>유효한 초대 코드가 포함되지 않았어요</h1>
+            <p class="lead">
+              가족방 방장에게 받은 초대 링크 전체를 다시 열어 보시거나, 초대 코드를 직접 전달받아 앱에서 입력해 주세요.
+            </p>
+          </div>
+          <div class="msg-invalid">
+            <h1>초대 코드 형식을 확인할 수 없어요</h1>
+            <p class="lead">
+              링크가 일부 잘렸거나 사용할 수 없는 코드입니다. 가족방 방장에게 새 초대 링크나 초대 코드를 요청해 주세요.
+            </p>
+          </div>
+
+          <div class="path-box" style="justify-content: center;" aria-label="수동 가족방 참여 경로">
+            <span>마이</span><span class="path-arrow">→</span>
+            <span>가족 구성원 · 초대 관리</span><span class="path-arrow">→</span>
+            <span>가족방 참여</span>
+          </div>
+
+          <div class="cta-stack">
+            <a class="btn btn-primary" data-cross-link="../privacy/" href="../privacy/">개인정보처리방침 보기</a>
+            <a class="btn btn-secondary" data-cross-link="../delete-account/" href="../delete-account/">계정·데이터 삭제 안내</a>
+          </div>
+          <div class="callout callout-amber" style="text-align: left;">
+            초대 링크 이용 중 도움이 필요하면 <a href="mailto:haruyard.support@gmail.com">haruyard.support@gmail.com</a>으로 문의해 주세요.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== ENGLISH (EN) ==================== -->
+    <div class="lang-block" data-lang="en">
+      <div class="state-valid">
+        <section class="card card-center">
+          <div class="emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9.5" r="2.2"></circle>
+              <circle cx="12" cy="7.2" r="2.2"></circle>
+              <circle cx="16.5" cy="9.5" r="2.2"></circle>
+              <path d="M12 12c-3.1 0-5.4 2.1-5.4 4.6 0 1.6 1.3 2.9 3 2.9 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-2.9 0-2.5-2.3-4.6-5.4-4.6z"></path>
+            </svg>
+          </div>
+          <span class="eyebrow">Family Room Invite · HARU YARD</span>
+          <h1>You're Invited to a Family Room</h1>
+          <p class="lead">
+            Tap below to open HARU YARD with your invite code ready to join your shared pet care room.
+          </p>
+
+          <div class="code-box" aria-label="Invite code">
+            <span class="code-label">Invite Code</span>
+            <span class="code-value" data-invite-code></span>
+            <p class="code-note">Your code stays in the URL hash fragment and is not sent to web server logs.</p>
+          </div>
+
+          <div class="cta-stack">
+            <a class="btn btn-primary" data-open-app href="#">Open HARU YARD App</a>
+            <button type="button" class="btn btn-secondary" data-copy-code>Copy Invite Code</button>
+          </div>
+          <p class="copy-feedback" data-copy-status role="status" aria-live="polite"></p>
+          <p class="scheme-alt">
+            If the button above does not launch the app, try <a data-scheme-link href="#">opening via haruwalk:// link</a>.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>App Not Installed or Didn't Open Automatically?</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-2); font-size: 14.5px;">
+            Copy the invite code above and enter it manually inside HARU YARD:
+          </p>
+          <div class="path-box" aria-label="Manual join path">
+            <span>Profile</span><span class="path-arrow">→</span>
+            <span>Family members &amp; invites</span><span class="path-arrow">→</span>
+            <span>Join a room</span>
+          </div>
+          <ol class="steps">
+            <li>Tap <strong>Copy Invite Code</strong> to copy the code to your clipboard.</li>
+            <li>Install or open <strong>HARU YARD</strong> and sign in.</li>
+            <li>Go to <strong>Profile → Family members &amp; invites → Join a room</strong> and paste the code.</li>
+          </ol>
+          <div class="callout callout-info">
+            Review how private family sharing and location data are protected in our <a data-cross-link="../privacy/" href="../privacy/?lang=en">Privacy Policy</a>.
+          </div>
+        </section>
+      </div>
+
+      <div class="state-empty">
+        <section class="card card-center">
+          <div class="emblem emblem-muted" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9.5" r="2.2"></circle>
+              <circle cx="12" cy="7.2" r="2.2"></circle>
+              <circle cx="16.5" cy="9.5" r="2.2"></circle>
+              <path d="M12 12c-3.1 0-5.4 2.1-5.4 4.6 0 1.6 1.3 2.9 3 2.9 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-2.9 0-2.5-2.3-4.6-5.4-4.6z"></path>
+            </svg>
+          </div>
+          <span class="eyebrow eyebrow-amber">Invite Link Needed</span>
+          <div class="msg-missing">
+            <h1>No Invite Code Found in This Link</h1>
+            <p class="lead">
+              Please open the full invite link shared by your family room host, or ask them for the invite code to enter inside the app.
+            </p>
+          </div>
+          <div class="msg-invalid">
+            <h1>This Invite Code Could Not Be Verified</h1>
+            <p class="lead">
+              The link may have been cut off or contains an invalid code. Please ask your family room host for a fresh invite link or code.
+            </p>
+          </div>
+
+          <div class="path-box" style="justify-content: center;" aria-label="Manual join path">
+            <span>Profile</span><span class="path-arrow">→</span>
+            <span>Family members &amp; invites</span><span class="path-arrow">→</span>
+            <span>Join a room</span>
+          </div>
+
+          <div class="cta-stack">
+            <a class="btn btn-primary" data-cross-link="../privacy/" href="../privacy/?lang=en">View Privacy Policy</a>
+            <a class="btn btn-secondary" data-cross-link="../delete-account/" href="../delete-account/?lang=en">Account &amp; Data Deletion</a>
+          </div>
+          <div class="callout callout-amber" style="text-align: left;">
+            Need help joining a family room? Contact <a href="mailto:haruyard.support@gmail.com">haruyard.support@gmail.com</a>.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== JAPANESE (JA) ==================== -->
+    <div class="lang-block" data-lang="ja">
+      <div class="state-valid">
+        <section class="card card-center">
+          <div class="emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9.5" r="2.2"></circle>
+              <circle cx="12" cy="7.2" r="2.2"></circle>
+              <circle cx="16.5" cy="9.5" r="2.2"></circle>
+              <path d="M12 12c-3.1 0-5.4 2.1-5.4 4.6 0 1.6 1.3 2.9 3 2.9 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-2.9 0-2.5-2.3-4.6-5.4-4.6z"></path>
+            </svg>
+          </div>
+          <span class="eyebrow">家族ルーム招待 · HARU YARD</span>
+          <h1>家族のお世話ルームに招待されました</h1>
+          <p class="lead">
+            下のボタンからHARU YARDアプリを開くと、招待コードが自動で引き継がれます。
+          </p>
+
+          <div class="code-box" aria-label="招待コード">
+            <span class="code-label">招待コード</span>
+            <span class="code-value" data-invite-code></span>
+            <p class="code-note">招待コードはURLの # 領域に保持され、Webサーバーログには記録されません。</p>
+          </div>
+
+          <div class="cta-stack">
+            <a class="btn btn-primary" data-open-app href="#">HARU YARDアプリを開く</a>
+            <button type="button" class="btn btn-secondary" data-copy-code>招待コードをコピー</button>
+          </div>
+          <p class="copy-feedback" data-copy-status role="status" aria-live="polite"></p>
+          <p class="scheme-alt">
+            アプリが起動しない場合は <a data-scheme-link href="#">haruwalk:// リンクで開く</a> をお試しください。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>アプリ未インストール、または自動で開かない場合</h2>
+          <p style="margin: 0 0 10px; color: var(--ink-2); font-size: 14.5px;">
+            上の招待コードをコピーして、アプリ内から手動で参加できます。
+          </p>
+          <div class="path-box" aria-label="手動参加手順">
+            <span>マイ</span><span class="path-arrow">→</span>
+            <span>家族メンバー・招待管理</span><span class="path-arrow">→</span>
+            <span>ルームに参加</span>
+          </div>
+          <ol class="steps">
+            <li><strong>招待コードをコピー</strong> ボタンを押してコードをコピーします。</li>
+            <li><strong>HARU YARD</strong> アプリをインストールしてログインします。</li>
+            <li>アプリ下部の <strong>マイ → 家族メンバー・招待管理 → ルームに参加</strong> にコードを入力します。</li>
+          </ol>
+          <div class="callout callout-info">
+            家族ルームの共有範囲と位置情報保護の詳細は <a data-cross-link="../privacy/" href="../privacy/?lang=ja">プライバシーポリシー</a> でご確認いただけます。
+          </div>
+        </section>
+      </div>
+
+      <div class="state-empty">
+        <section class="card card-center">
+          <div class="emblem emblem-muted" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9.5" r="2.2"></circle>
+              <circle cx="12" cy="7.2" r="2.2"></circle>
+              <circle cx="16.5" cy="9.5" r="2.2"></circle>
+              <path d="M12 12c-3.1 0-5.4 2.1-5.4 4.6 0 1.6 1.3 2.9 3 2.9 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.3 3-2.9 0-2.5-2.3-4.6-5.4-4.6z"></path>
+            </svg>
+          </div>
+          <span class="eyebrow eyebrow-amber">招待リンクの確認が必要です</span>
+          <div class="msg-missing">
+            <h1>有効な招待コードが見つかりませんでした</h1>
+            <p class="lead">
+              家族ルームのオーナーから受け取った招待リンク全文をもう一度開くか、招待コードを直接教えてもらいアプリ内で入力してください。
+            </p>
+          </div>
+          <div class="msg-invalid">
+            <h1>招待コードの形式を確認できませんでした</h1>
+            <p class="lead">
+              リンクが途中で切れているか、利用できないコードが含まれています。オーナーに新しい招待リンクまたは招待コードをご依頼ください。
+            </p>
+          </div>
+
+          <div class="path-box" style="justify-content: center;" aria-label="手動参加手順">
+            <span>マイ</span><span class="path-arrow">→</span>
+            <span>家族メンバー・招待管理</span><span class="path-arrow">→</span>
+            <span>ルームに参加</span>
+          </div>
+
+          <div class="cta-stack">
+            <a class="btn btn-primary" data-cross-link="../privacy/" href="../privacy/?lang=ja">プライバシーポリシーを見る</a>
+            <a class="btn btn-secondary" data-cross-link="../delete-account/" href="../delete-account/?lang=ja">アカウントとデータの削除</a>
+          </div>
+          <div class="callout callout-amber" style="text-align: left;">
+            参加方法でお困りの場合は <a href="mailto:haruyard.support@gmail.com">haruyard.support@gmail.com</a> までお問い合わせください。
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span class="lang-inline" data-lang="ko">© HARU YARD · 하루의 마당 (HARU YARD)</span>
+      <span class="lang-inline" data-lang="en">© HARU YARD</span>
+      <span class="lang-inline" data-lang="ja">© HARU YARD</span>
+    </div>
+    <div class="footer-links">
+      <a data-cross-link="../privacy/" href="../privacy/">
+        <span class="lang-inline" data-lang="ko">개인정보처리방침</span>
+        <span class="lang-inline" data-lang="en">Privacy Policy</span>
+        <span class="lang-inline" data-lang="ja">プライバシーポリシー</span>
+      </a>
+      <a data-cross-link="../delete-account/" href="../delete-account/">
+        <span class="lang-inline" data-lang="ko">계정 및 데이터 삭제</span>
+        <span class="lang-inline" data-lang="en">Account Deletion</span>
+        <span class="lang-inline" data-lang="ja">アカウント削除</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var CODE_PATTERN = /^HARU-[A-HJ-NP-Z2-9]{4}$/i;
+      var RESERVED_CODE = 'HARU-YARD';
+
+      var TITLES = {
+        ko: '\uAC00\uC871\uBC29 \uCD08\uB300 \u00B7 \uD558\uB8E8\uC758 \uB9C8\uB2F9 (HARU YARD)',
+        en: 'Family Room Invite \u00B7 HARU YARD',
+        ja: '\u5BB6\u65CF\u30EB\u30FC\u30E0\u62DB\u5F85 \u00B7 HARU YARD'
+      };
+
+      var KOREAN_NAMES = {
+        ko: '\uD55C\uAD6D\uC5B4',
+        en: 'Korean',
+        ja: '\u97D3\u56FD\u8A9E'
+      };
+
+      var COPY_STRINGS = {
+        ko: {
+          idle: '\uCD08\uB300 \uCF54\uB4DC \uBCF5\uC0AC',
+          copied: '\uCD08\uB300 \uCF54\uB4DC\uB97C \uBCF5\uC0AC\uD588\uC5B4\uC694',
+          failed: '\uBCF5\uC0AC\uC5D0 \uC2E4\uD328\uD588\uC5B4\uC694. \uC704 \uCF54\uB4DC\uB97C \uAE38\uAC8C \uB20C\uB7EC \uC9C1\uC811 \uBCF5\uC0AC\uD574 \uC8FC\uC138\uC694.'
+        },
+        en: {
+          idle: 'Copy Invite Code',
+          copied: 'Invite code copied to clipboard',
+          failed: 'Could not copy automatically. Please select and copy the code above.'
+        },
+        ja: {
+          idle: '\u62DB\u5F85\u30B3\u30FC\u30C9\u3092\u30B3\u30D4\u30FC',
+          copied: '\u62DB\u5F85\u30B3\u30FC\u30C9\u3092\u30B3\u30D4\u30FC\u3057\u307E\u3057\u305F',
+          failed: '\u81EA\u52D5\u30B3\u30D4\u30FC\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002\u4E0A\u306E\u30B3\u30FC\u30C9\u3092\u9078\u629E\u3057\u3066\u30B3\u30D4\u30FC\u3057\u3066\u304F\u3060\u3055\u3044\u3002'
+        }
+      };
+
+      function extractRawCode() {
+        var hashRaw = (window.location.hash || '').replace(/^#/, '');
+        if (hashRaw) {
+          var hashParams = new URLSearchParams(hashRaw);
+          var fromHash = hashParams.get('code');
+          if (fromHash !== null) return fromHash;
+        }
+        var searchParams = new URLSearchParams(window.location.search);
+        var fromSearch = searchParams.get('code');
+        if (fromSearch !== null) return fromSearch;
+        return null;
+      }
+
+      function validateCode(raw) {
+        if (raw === null) return { state: 'missing', code: '' };
+        var normalized = String(raw).trim().toUpperCase();
+        if (!normalized) return { state: 'missing', code: '' };
+        if (!CODE_PATTERN.test(normalized) || normalized === RESERVED_CODE) {
+          return { state: 'invalid', code: '' };
+        }
+        return { state: 'valid', code: normalized };
+      }
+
+      function applyLang(lang, updateUrl) {
+        if (lang !== 'ko' && lang !== 'en' && lang !== 'ja') lang = 'ko';
+        document.documentElement.setAttribute('data-active-lang', lang);
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang];
+
+        var buttons = document.querySelectorAll('[data-set-lang]');
+        for (var i = 0; i < buttons.length; i++) {
+          var buttonLang = buttons[i].getAttribute('data-set-lang');
+          var isCurrent = buttonLang === lang;
+          if (buttonLang === 'ko') buttons[i].textContent = KOREAN_NAMES[lang];
+          buttons[i].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        }
+
+        var crossLinks = document.querySelectorAll('[data-cross-link]');
+        for (var j = 0; j < crossLinks.length; j++) {
+          var base = crossLinks[j].getAttribute('data-cross-link');
+          crossLinks[j].setAttribute('href', lang === 'ko' ? base : base + '?lang=' + lang);
+        }
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', lang);
+          window.history.replaceState(null, '', url.toString());
+        }
+      }
+
+      var initialLang = document.documentElement.getAttribute('data-active-lang') || 'ko';
+      applyLang(initialLang, false);
+
+      var langBtns = document.querySelectorAll('[data-set-lang]');
+      for (var k = 0; k < langBtns.length; k++) {
+        langBtns[k].addEventListener('click', function () {
+          applyLang(this.getAttribute('data-set-lang'), true);
+        });
+      }
+
+      var parsed = validateCode(extractRawCode());
+      document.documentElement.setAttribute('data-code-state', parsed.state);
+
+      if (parsed.state === 'valid') {
+        var validCode = parsed.code;
+        var intentUrl = 'intent://join?code=' + validCode + '#Intent;scheme=haruwalk;package=com.haruyard.app;end';
+        var schemeUrl = 'haruwalk://join?code=' + validCode;
+
+        var ua = navigator.userAgent || '';
+        var isAndroid = /Android/i.test(ua);
+        var isAndroidChrome = isAndroid && /Chrome\/\d+/i.test(ua) && !/Firefox|FxiOS/i.test(ua);
+
+        var codeNodes = document.querySelectorAll('[data-invite-code]');
+        for (var c = 0; c < codeNodes.length; c++) {
+          codeNodes[c].textContent = validCode;
+        }
+
+        var openLinks = document.querySelectorAll('[data-open-app]');
+        for (var o = 0; o < openLinks.length; o++) {
+          openLinks[o].setAttribute('href', isAndroid ? intentUrl : schemeUrl);
+        }
+
+        var schemeLinks = document.querySelectorAll('[data-scheme-link]');
+        for (var s = 0; s < schemeLinks.length; s++) {
+          schemeLinks[s].setAttribute('href', schemeUrl);
+        }
+
+        function fallbackCopy(text) {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.top = '-9999px';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.focus();
+          area.select();
+          area.setSelectionRange(0, text.length);
+          var ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch (e) {
+            ok = false;
+          }
+          document.body.removeChild(area);
+          return ok;
+        }
+
+        var copyResetTimer = null;
+        function setCopyStatus(copied) {
+          var activeLang = document.documentElement.getAttribute('data-active-lang') || 'ko';
+          var copyText = COPY_STRINGS[activeLang] || COPY_STRINGS.ko;
+          var statusNodes = document.querySelectorAll('[data-copy-status]');
+          for (var i = 0; i < statusNodes.length; i++) {
+            statusNodes[i].textContent = copied ? copyText.copied : copyText.failed;
+          }
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            for (var j = 0; j < statusNodes.length; j++) {
+              statusNodes[j].textContent = '';
+            }
+          }, 3000);
+        }
+
+        var copyBtns = document.querySelectorAll('[data-copy-code]');
+        for (var b = 0; b < copyBtns.length; b++) {
+          copyBtns[b].addEventListener('click', function () {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(validCode).then(function () {
+                setCopyStatus(true);
+              }).catch(function () {
+                setCopyStatus(fallbackCopy(validCode));
+              });
+            } else {
+              setCopyStatus(fallbackCopy(validCode));
+            }
+          });
+        }
+
+        if (isAndroidChrome) {
+          var launchKey = 'haru_join_auto_' + validCode;
+          var alreadyTried = false;
+          try {
+            alreadyTried = window.sessionStorage.getItem(launchKey) === '1';
+          } catch (e) {
+            alreadyTried = false;
+          }
+          if (!alreadyTried) {
+            try {
+              window.sessionStorage.setItem(launchKey, '1');
+            } catch (e) {}
+            setTimeout(function () {
+              window.location.href = intentUrl;
+            }, 120);
+          }
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
