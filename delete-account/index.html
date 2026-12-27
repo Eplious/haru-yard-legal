@@ -93,6 +93,9 @@
       border-radius: 6px;
     }
 
+    html[lang="ja"] body { word-break: normal; line-break: strict; }
+    .form-grid > .field { min-width: 0; }
+
     /* Language visibility */
     .lang-block { display: none; }
     html[data-active-lang="ko"] .lang-block[data-lang="ko"],
@@ -624,10 +627,10 @@
     <!-- ==================== KOREAN (KO) ==================== -->
     <div class="lang-block" data-lang="ko">
       <section class="hero">
-        <span class="eyebrow">하루의 마당 · HARU YARD 공식 삭제 안내 · v1.0 RC2</span>
+        <span class="eyebrow">하루의 마당 · HARU YARD 공식 삭제 안내 · v1.0 RC3</span>
         <h1>하루의 마당 · HARU YARD 계정 및 데이터 삭제</h1>
         <p class="lead">
-          앱을 설치한 상태라면 앱 안에서 즉시 계정과 개인 데이터를 삭제할 수 있으며,
+          앱을 설치한 상태라면 앱 안에서 계정과 개인 데이터 삭제를 바로 시작할 수 있으며,
           앱을 삭제했거나 로그인할 수 없는 경우에도 이 페이지에서 비로그인 삭제 요청을 접수할 수 있습니다.
         </p>
         <div class="meta-grid">
@@ -641,7 +644,7 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">처리 기한</span>
-            <span class="meta-value">앱 내 즉시 · 웹 요청 확인 후 7일 이내</span>
+            <span class="meta-value">앱 내 즉시 시작 · 웹 요청 확인 후 7일 이내</span>
           </div>
           <div class="meta-item">
             <span class="meta-label">지원 이메일</span>
@@ -651,7 +654,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="step-badge">방법 1 · 권장</span>앱 안에서 즉시 계정 및 데이터 삭제</h2>
+        <h2><span class="step-badge">방법 1 · 권장</span>앱에서 계정 및 데이터 삭제 시작</h2>
         <p>가장 빠르고 안전하게 본인을 확인한 뒤 삭제할 수 있는 방법입니다. 가입이나 반려동물 등록을 마치지 않은 상태에서도 동일 메뉴에 접근할 수 있습니다.</p>
         <div class="path-box" aria-label="앱 내 삭제 경로">
           <span>마이</span><span class="path-arrow">→</span>
@@ -731,7 +734,15 @@
       <section class="card">
         <h2><span class="step-badge">삭제 범위</span>삭제·비식별화 및 보관 예외 항목</h2>
         <p>초대받은 비공개 가족방의 공용 반려동물 프로필(<code class="tech">household_pets</code>), 마당 상태(<code class="tech">household_yard_state</code>), 앨범 게시물(<code class="tech">household_album_posts</code>)과 댓글(<code class="tech">household_album_comments</code>), 비공개 <code class="tech">family-media</code> 버킷의 앨범 미디어(원본 촬영일·EXIF 위치정보 제거)는 그 방의 현재 구성원에게만 공유됩니다.</p>
-        <p>비공개 가족방에서 사용자의 명시적 동의가 있는 경우 과거·향후 돌봄·앨범·건강 일정·체중·산책 요약(날짜·거리·시간·공공장소명) 및 산책 지도 경로(GPS 경로)를 공유할 수 있습니다(원본 <code class="tech">walks.raw_points</code>는 본인 소유 유지, <code class="tech">is_public=false</code>). <strong>방 나가기·방장 강퇴 시</strong>에는 나간 구성원의 가족방 열람·쓰기와 이후 신규 산책 자동 공유·실시간 프로필 사진(<code class="tech">user-avatars</code>) 연동이 즉시 중단(남은 방은 이니셜 표시)되며 이미 공유 확정된 과거 기록과 산책 지도 경로는 남은 집에 유지됩니다. 반면 <strong>계정 영구 삭제(회원탈퇴) 시</strong>에는 본인 원시 GPS 경로·가족방 산책 지도 경로 연결·프로필 사진·공유 동의·이관 원장이 영구 삭제되고, 공용 돌봄·앨범·건강·체중·산책 요약만 작성자 익명화(<code class="tech">00000000-...</code>)로 보존됩니다.</p>
+        <p>비공개 가족방에서 사용자의 명시적 동의가 있는 경우 과거·향후 돌봄·앨범·건강 일정·체중·산책 요약(날짜·거리·시간·공공장소명) 및 산책 지도 경로(GPS 경로)를 공유할 수 있습니다(원본 <code class="tech">walks.raw_points</code>는 본인 소유 유지, <code class="tech">is_public=false</code>). <strong>방 나가기·방장 강퇴 시</strong>에는 나간 구성원의 가족방 열람·쓰기와 이후 신규 산책 자동 공유·실시간 프로필 사진(<code class="tech">user-avatars</code>) 연동이 즉시 중단(남은 방은 이니셜 표시)되며 이미 공유 확정된 과거 기록과 산책 지도 경로는 남은 집에 유지됩니다. 반면 <strong>계정 영구 삭제(회원탈퇴) 시</strong>에는 본인 원시 GPS 경로·가족방 산책 지도 경로 연결·프로필 사진·공유 동의·이관 원장이 영구 삭제되고, 공용 돌봄·앨범·건강·체중·산책 요약은 작성자 익명화(<code class="tech">00000000-...</code>)로 보존됩니다.</p>
+        <h3>가족 앨범 이용 규칙</h3>
+        <p>괴롭힘, 성적·폭력적 콘텐츠, 스팸, 동의 없는 개인정보 공개를 금지합니다. 새 글과 댓글을 쓰거나 과거 기록을 가져오기 전에 동의를 받고 약관 버전과 동의 시각을 기록합니다.</p>
+        <p>일반 구성원도 방장을 포함해 글·댓글·작성자를 신고할 수 있습니다. 신고한 글이나 댓글은 내 화면에서 숨겨지고 작성자를 신고하면 차단됩니다. 신고 없이 숨김·차단을 설정하거나 해제할 수도 있습니다. 글을 숨기면 댓글과 첨부 파일도 보이지 않습니다. 차단하면 그 작성자의 글·댓글·첨부 파일이 내게 표시되지 않습니다.</p>
+        <p>운영자는 신고 처리에 필요한 신고자, 대상, 사유, 접수 시각과 처리 상태를 보관합니다. 방장에게 신고 목록은 공개되지 않습니다. 계정 삭제 시 동의 기록과 내 숨김·차단 설정을 지우고 신고 내역에서 내 계정 식별자를 제거합니다. 방이 해산되면 해당 방의 신고 기록도 삭제합니다.</p>
+        <p>게시 전에는 작성자만 첨부 파일을 볼 수 있습니다. 1시간 안에 게시하지 않으면 열람이 만료되고 서버 수거 대상이 됩니다. 게시 후에는 해당 글을 볼 수 있는 구성원만 새 링크를 받을 수 있습니다. 이미 발급된 앱 링크는 최대 120초 동안 유효할 수 있고, 기기에 저장한 사본은 남을 수 있습니다.</p>
+        <h3>우리 집 별씨앗과 꾸미기 아이템</h3>
+        <p>별씨앗과 해금한 아이템은 집에 귀속됩니다. 합류해도 잔액은 합산되지 않습니다. 혼자만 쓰던 집은 동결되고 나갈 때 복원됩니다. 나가거나 내보내져도 함께 모은 자산은 그 집에 남습니다. 방장과 소비 권한을 받은 구성원이 사용할 수 있고, 방장이 바뀌면 기존 소비 권한은 모두 회수됩니다. 1인 집이나 동결된 집을 포함해 집이 해산되면 잔액과 아이템이 소멸하며 반환·분배되지 않습니다.</p>
+        <p>모든 구성원이 적립·사용 내역과 처리한 계정, 아이템, 잔액을 볼 수 있습니다. 계정을 삭제하면 남은 집의 원장에서 해당 계정 식별자가 지워집니다. 중복 지급을 막기 위해 한국 시간 자정까지 당일 한도에 가명 표식을 사용하고 다음 적립·소비·게임 처리 때 지난 표식을 정리합니다.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -743,14 +754,14 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="tag tag-delete">즉시 영구 삭제</span></td>
-                <td>계정(<code class="tech">auth.users</code>)·세션, 개인 프로필(<code class="tech">profiles</code>), 본인 프로필 사진(<code class="tech">user-avatars</code> 비공개 버킷), 본인 원시 GPS 경로(<code class="tech">walks.raw_points</code>), <strong>가족방 산책 지도 경로 연결</strong>, 가족 공유 동의 기록 및 이관 원장, 개인 미디어(<code class="tech">walk-media/{uid}/</code>·<code class="tech">walk-media/minime/{uid}/</code>), 초대 코드·별씨앗, 기기 로컬 캐시·위젯·예약 알림</td>
+                <td><span class="tag tag-delete">영구 삭제</span></td>
+                <td>계정(<code class="tech">auth.users</code>)·세션, 개인 프로필(<code class="tech">profiles</code>), 본인 프로필 사진(<code class="tech">user-avatars</code> 비공개 버킷), 본인 원시 GPS 경로(<code class="tech">walks.raw_points</code>), <strong>가족방 산책 지도 경로 연결</strong>, 가족 공유 동의 기록 및 이관 원장, 개인 미디어(<code class="tech">walk-media/{uid}/</code>·<code class="tech">walk-media/minime/{uid}/</code>), 초대 코드, 기기 로컬 캐시·위젯·예약 알림</td>
                 <td>계정 영구 삭제(회원탈퇴) 시 복구할 수 없도록 서버 및 기기에서 영구 삭제합니다. 방장 혼자 쓰는 가족방이 해산되면 해당 방의 기록과 <code class="tech">family-media</code> 버킷에 있는 해당 방의 미디어를 삭제합니다.</td>
               </tr>
               <tr>
                 <td><span class="tag tag-anon">가족방 공용 보존 · 비식별화</span></td>
                 <td>공용 돌봄·앨범·건강·투약·체중 기록, <strong>산책 요약(날짜·거리·시간·공공장소명)</strong>, 반려동물 프로필, 마당 상태, 앨범 댓글, 비공개 <code class="tech">family-media</code> 미디어 및 참조 중인 공유 파생 미디어</td>
-                <td>방장 승계 후 기존 방장의 계정을 삭제하거나 일반 구성원의 계정을 영구 삭제하면, 산책 지도 경로 연결은 영구 삭제되고 공용 돌봄·앨범·건강·체중·산책 요약만 작성자·수정자 식별자(<code class="tech">author_id</code>·<code class="tech">updated_by</code>·<code class="tech">actor_id</code>·<code class="tech">created_by</code> 등)를 익명화(<code class="tech">00000000-...</code>)하여 남은 가족방에 보존합니다. 해당 방의 비공개 <code class="tech">family-media</code> 미디어와 남은 기록에서 참조 중인 미니미 등 공유 파생 미디어도 함께 보존됩니다.</td>
+                <td>방장 승계 후 기존 방장의 계정을 삭제하거나 일반 구성원의 계정을 영구 삭제하면, 산책 지도 경로 연결은 영구 삭제되고 공용 돌봄·앨범·건강·체중·산책 요약은 작성자·수정자 식별자(<code class="tech">author_id</code>·<code class="tech">updated_by</code>·<code class="tech">actor_id</code>·<code class="tech">created_by</code> 등)를 익명화(<code class="tech">00000000-...</code>)하여 남은 가족방에 보존합니다. 해당 방의 비공개 <code class="tech">family-media</code> 미디어와 남은 기록에서 참조 중인 미니미 등 공유 파생 미디어도 함께 보존됩니다.</td>
               </tr>
               <tr>
                 <td><span class="tag tag-retain">법령상 보관 예외</span></td>
@@ -765,25 +776,25 @@
         <h2><span class="step-badge">처리 기한</span>처리 일정 및 재가입 안내</h2>
         <div class="timeline-grid">
           <div class="timeline-box">
-            <strong>앱 내 삭제 · 즉시 처리</strong>
-            <p>본인 재인증과 최종 확인 즉시 계정 삭제를 실행합니다. 네트워크·저장소 정리가 일시 지연되면 정리 완료까지 안전하게 자동 재시도합니다.</p>
+            <strong>앱 내 삭제 · 즉시 시작</strong>
+            <p>재인증과 최종 확인 후 삭제를 시작합니다. 서버가 접수를 확인한 경우에만 작업 번호가 표시됩니다. 앱은 상태를 조회하며 삭제 요청을 자동으로 다시 보내지 않습니다. 정리가 실패하거나 서버의 작업 임대가 만료되면 운영자가 서버에서 같은 작업을 재개합니다. 완료 후 24시간 동안 최초 요청에 사용한 인증 정보로 완료 여부를 확인할 수 있습니다. 접수 여부가 불분명하면 다시 요청하기 전에 지원팀에 문의해 주세요.</p>
           </div>
           <div class="timeline-box">
             <strong>웹 삭제 요청 · 본인 확인 후 7일 이내</strong>
             <p>가입 수단(카카오·네이버·Google·이메일)별 본인 확인이 완료된 날로부터 <strong>7일 이내</strong>에 삭제를 마치고 연락 이메일로 결과를 안내합니다.</p>
           </div>
         </div>
-        <p style="margin-top: 14px;">삭제된 계정과 개인 산책·프로필 데이터는 복구할 수 없으며, 동일 소셜 계정으로 다시 가입하면 기존 데이터가 연결되지 않은 새 계정이 생성됩니다. 시행일: 2026-12-26</p>
+        <p style="margin-top: 14px;">삭제된 계정과 개인 산책·프로필 데이터는 복구할 수 없으며, 동일 소셜 계정으로 다시 가입하면 기존 데이터가 연결되지 않은 새 계정이 생성됩니다. 시행일: 2026-12-27</p>
       </section>
     </div>
 
     <!-- ==================== ENGLISH (EN) ==================== -->
     <div class="lang-block" data-lang="en">
       <section class="hero">
-        <span class="eyebrow">HARU YARD Official Deletion Guide · v1.0 RC2</span>
+        <span class="eyebrow">HARU YARD Official Deletion Guide · v1.0 RC3</span>
         <h1>HARU YARD Account &amp; Data Deletion</h1>
         <p class="lead">
-          You can permanently delete your account and personal data immediately inside the HARU YARD app,
+          You can start deleting your account and personal data inside the HARU YARD app,
           or submit an unauthenticated web deletion request below if you no longer have the app installed.
         </p>
         <div class="meta-grid">
@@ -797,7 +808,7 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">Processing Time</span>
-            <span class="meta-value">In-app: Immediate · Web: Within 7 days after verification</span>
+            <span class="meta-value">In-app: Starts immediately · Web: Within 7 days after verification</span>
           </div>
           <div class="meta-item">
             <span class="meta-label">Support Email</span>
@@ -807,7 +818,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="step-badge">Method 1 · Recommended</span>Delete Immediately Inside the App</h2>
+        <h2><span class="step-badge">Method 1 · Recommended</span>Start Deletion in the App</h2>
         <p>Deleting in-app is the fastest path and automatically verifies your active session. This menu is available even if you have not finished onboarding or adding a pet.</p>
         <div class="path-box" aria-label="In-app deletion path">
           <span>Profile</span><span class="path-arrow">→</span>
@@ -887,7 +898,15 @@
       <section class="card">
         <h2><span class="step-badge">Data Scope</span>What Is Deleted, Anonymized, or Retained</h2>
         <p>Only current members of an invite-only private family room can access its shared pet profiles (<code class="tech">household_pets</code>), yard state (<code class="tech">household_yard_state</code>), album posts (<code class="tech">household_album_posts</code>) and comments (<code class="tech">household_album_comments</code>), and album media in the private <code class="tech">family-media</code> bucket (original capture date and EXIF location metadata are removed on upload).</p>
-        <p>With your explicit consent inside a private family room, past and future care logs, album photos, health schedules, weight logs, walk summaries (date, distance, duration, public place name), and walk map routes (GPS routes) may be shared with the room (original <code class="tech">walks.raw_points</code> stays owned by you, <code class="tech">is_public=false</code>). <strong>On leaving or removal by the owner:</strong> the departed member immediately loses read/write access, future walk auto-sharing stops, and live profile photo (<code class="tech">user-avatars</code>) sync stops (remaining room displays initials), while already confirmed shared past records and walk map routes remain in the home. <strong>On permanent account deletion:</strong> your raw GPS routes, family room walk map route links, user profile photo, sharing consents, and transfer/migration ledger are permanently deleted, and only shared care logs, album posts, health schedules, weight logs, and walk summaries remain anonymized (<code class="tech">00000000-...</code>).</p>
+        <p>With your explicit consent inside a private family room, past and future care logs, album photos, health schedules, weight logs, walk summaries (date, distance, duration, public place name), and walk map routes (GPS routes) may be shared with the room (original <code class="tech">walks.raw_points</code> stays owned by you, <code class="tech">is_public=false</code>). <strong>On leaving or removal by the owner:</strong> the departed member immediately loses read/write access, future walk auto-sharing stops, and live profile photo (<code class="tech">user-avatars</code>) sync stops (remaining room displays initials), while already confirmed shared past records and walk map routes remain in the home. <strong>On permanent account deletion:</strong> your raw GPS routes, family room walk map route links, user profile photo, sharing consents, and transfer/migration ledger are permanently deleted, and shared care logs, album posts, health schedules, weight logs, and walk summaries remain anonymized (<code class="tech">00000000-...</code>).</p>
+        <h3>Family album rules</h3>
+        <p>Harassment, sexual or violent content, spam and sharing personal information without permission are prohibited. Before you post, comment or import past records, we ask you to agree to these rules and record the version and time of your consent.</p>
+        <p>Any member can report a post, comment or author, including the room owner. Reporting hides the post or comment for you. Reporting an author blocks them. You can also hide or block without reporting and undo either choice. Hiding a post hides its comments and attachments. Blocking an author hides their posts, comments and attachments from you.</p>
+        <p>To review reports, the operator keeps the reporter, target, reason, submission time and review status. Room owners cannot see the report queue. Account deletion removes your consent and visibility settings and clears your account identifiers from reports. Reports are deleted when the room is dissolved.</p>
+        <p>Only the uploader can view a pending attachment. Unpublished uploads expire after one hour and are queued for server cleanup. Once published, only members who can see the post can get a new link. Previously issued app links may work for up to 120 seconds. Copies saved on a device may remain.</p>
+        <h3>Shared Star Seeds and decorations</h3>
+        <p>Star Seeds and unlocked items belong to the home. Balances never merge. A home you have only used alone is frozen when you join and restored when you leave. If you leave or are removed, shared assets stay in that home. The owner and members with spending permission can use the balance. Changing owners revokes all delegated spending permissions. Dissolving a home, including a solo or frozen home, permanently removes its balance and items without refunds or distribution.</p>
+        <p>All members can see credits, spending, the acting account, items and balances. Deleting your account removes its identifier from the surviving home’s ledger. A pseudonymous marker enforces daily limits until midnight in Korea. The server clears past markers on the next reward, spending or game operation.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -900,13 +919,13 @@
             <tbody>
               <tr>
                 <td><span class="tag tag-delete">Deleted Permanently</span></td>
-                <td>Account (<code class="tech">auth.users</code>) &amp; sessions, personal profile (<code class="tech">profiles</code>), your user profile photo (<code class="tech">user-avatars</code> private bucket), raw GPS walk routes (<code class="tech">walks.raw_points</code>), <strong>family room walk map route links</strong>, family sharing consents &amp; transfer/migration ledger, personal media (<code class="tech">walk-media/{uid}/</code>, <code class="tech">walk-media/minime/{uid}/</code>), invites, star seeds, and account-scoped local device cache, widgets, and alarms</td>
+                <td>Account (<code class="tech">auth.users</code>) &amp; sessions, personal profile (<code class="tech">profiles</code>), your user profile photo (<code class="tech">user-avatars</code> private bucket), raw GPS walk routes (<code class="tech">walks.raw_points</code>), <strong>family room walk map route links</strong>, family sharing consents &amp; transfer/migration ledger, personal media (<code class="tech">walk-media/{uid}/</code>, <code class="tech">walk-media/minime/{uid}/</code>), invites, and account-scoped local device cache, widgets, and alarms</td>
                 <td>Irreversibly removed from server storage and local device storage upon permanent account deletion. When a solo family room is dissolved, its records and its media in the <code class="tech">family-media</code> bucket are deleted.</td>
               </tr>
               <tr>
                 <td><span class="tag tag-anon">Shared Preservation &amp; Anonymization</span></td>
                 <td>Shared care, album, health, medication, and weight records, <strong>walk summaries (date, distance, duration, public place name)</strong>, pet profiles, yard state, album comments, private <code class="tech">family-media</code> media, and shared derived media still in use</td>
-                <td>When a former owner or regular member permanently deletes their account, walk map route links are permanently deleted and only shared care, album, health, weight, and walk summary records remain for the remaining members with author and editor identifiers (<code class="tech">author_id</code>, <code class="tech">updated_by</code>, <code class="tech">actor_id</code>, <code class="tech">created_by</code>, etc.) anonymized to <code class="tech">00000000-...</code>. The room’s private <code class="tech">family-media</code> media and shared derived media (such as Mini-Me assets) still referenced by surviving records are preserved.</td>
+                <td>When a former owner or regular member permanently deletes their account, walk map route links are permanently deleted and shared care, album, health, weight, and walk summary records remain for the remaining members with author and editor identifiers (<code class="tech">author_id</code>, <code class="tech">updated_by</code>, <code class="tech">actor_id</code>, <code class="tech">created_by</code>, etc.) anonymized to <code class="tech">00000000-...</code>. The room’s private <code class="tech">family-media</code> media and shared derived media (such as Mini-Me assets) still referenced by surviving records are preserved.</td>
               </tr>
               <tr>
                 <td><span class="tag tag-retain">Statutory retention exceptions</span></td>
@@ -921,25 +940,25 @@
         <h2><span class="step-badge">Timeline</span>Processing Timeframe &amp; Re-Registration</h2>
         <div class="timeline-grid">
           <div class="timeline-box">
-            <strong>In-App Deletion · Immediate</strong>
-            <p>Deletion starts immediately after re-authentication and confirmation. If storage cleanup encounters a transient error, it retries automatically until complete.</p>
+            <strong>In-App Deletion · Starts immediately</strong>
+            <p>Deletion starts after you sign in again and confirm. A job ID appears only after the server confirms receipt. The app checks the status without automatically resubmitting your request. If cleanup fails or the server worker’s lease expires, the operator resumes the same job on the server. The original request credentials can confirm completion for 24 hours afterward. If you cannot tell whether the request went through, contact support before submitting it again.</p>
           </div>
           <div class="timeline-box">
             <strong>Web Request · Within 7 Days</strong>
             <p>Completed within <strong>7 days</strong> after provider-specific identity verification (Kakao, NAVER, Google, or Email), followed by email confirmation.</p>
           </div>
         </div>
-        <p style="margin-top: 14px;">Deleted accounts and personal data cannot be recovered. Signing up again with the same social provider creates a fresh account with no prior personal history. Effective date: 2026-12-26</p>
+        <p style="margin-top: 14px;">Deleted accounts and personal data cannot be recovered. Signing up again with the same social provider creates a fresh account with no prior personal history. Effective date: 2026-12-27</p>
       </section>
     </div>
 
     <!-- ==================== JAPANESE (JA) ==================== -->
     <div class="lang-block" data-lang="ja">
       <section class="hero">
-        <span class="eyebrow">HARU YARD 公式アカウント削除案内 · v1.0 RC2</span>
+        <span class="eyebrow">HARU YARD 公式アカウント削除案内 · v1.0 RC3</span>
         <h1>HARU YARD アカウントとデータの削除</h1>
         <p class="lead">
-          アプリをインストール済みの場合はアプリ内から即時削除できます。
+          アプリをインストール済みの場合はアプリ内からすぐに削除を開始できます。
           アプリを削除済み、またはログインできない場合でも、本ページのウェブ申請フォームから削除を依頼できます。
         </p>
         <div class="meta-grid">
@@ -953,7 +972,7 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">処理期限</span>
-            <span class="meta-value">アプリ内：即時 · ウェブ：本人確認後7日以内</span>
+            <span class="meta-value">アプリ内：即時開始 · ウェブ：本人確認後7日以内</span>
           </div>
           <div class="meta-item">
             <span class="meta-label">サポートメール</span>
@@ -963,7 +982,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="step-badge">方法 1 · 推奨</span>アプリ内からの即時削除</h2>
+        <h2><span class="step-badge">方法 1 · 推奨</span>アプリ内から削除を開始</h2>
         <p>最も速く安全に本人確認と削除を完了できる方法です。初期設定やペット登録が完了していないアカウントからでも同じメニューを開けます。</p>
         <div class="path-box" aria-label="アプリ内削除パス">
           <span>マイ</span><span class="path-arrow">→</span>
@@ -1043,7 +1062,15 @@
       <section class="card">
         <h2><span class="step-badge">削除範囲</span>削除・非識別化・保管例外の対象一覧</h2>
         <p>招待制の非公開家族ルームでは、参加中のメンバーのみが共有ペットプロフィール（<code class="tech">household_pets</code>）、お庭の状態（<code class="tech">household_yard_state</code>）、アルバムの投稿（<code class="tech">household_album_posts</code>）とコメント（<code class="tech">household_album_comments</code>）、非公開の <code class="tech">family-media</code> バケット内のアルバムメディア（元の撮影日・EXIF位置情報を除去）にアクセスできます。</p>
-        <p>非公開家族ルームで利用者の明示的同意がある場合、過去・今後のお世話・アルバム・健康予定・体重・お散歩概要（日付・距離・時間・公共場所名）およびお散歩地図ルート（GPSルート）を共有できます（原本の <code class="tech">walks.raw_points</code> は本人所有を維持、<code class="tech">is_public=false</code>）。<strong>ルーム退出・オーナーによる強制退出時</strong>は退出メンバーの閲覧・書き込みと以降の新規お散歩自動共有・リアルタイムのプロフィール写真（<code class="tech">user-avatars</code>）連携が即時停止（残るルームではイニシャル表示）となり、すでに共有確定済みの過去記録とお散歩地図ルートは残る家に保持されます。一方、<strong>アカウント完全削除（退会）時</strong>はご本人の生GPSルート・家族ルームのお散歩地図ルート連携・プロフィール写真・共有同意・移行台帳が完全削除され、共有のお世話・アルバム・健康・体重・お散歩概要のみ作成者匿名化（<code class="tech">00000000-...</code>）で保持されます。</p>
+        <p>非公開家族ルームで利用者の明示的同意がある場合、過去・今後のお世話・アルバム・健康予定・体重・お散歩概要（日付・距離・時間・公共場所名）およびお散歩地図ルート（GPSルート）を共有できます（原本の <code class="tech">walks.raw_points</code> は本人所有を維持、<code class="tech">is_public=false</code>）。<strong>ルーム退出・オーナーによる強制退出時</strong>は退出メンバーの閲覧・書き込みと以降の新規お散歩自動共有・リアルタイムのプロフィール写真（<code class="tech">user-avatars</code>）連携が即時停止（残るルームではイニシャル表示）となり、すでに共有確定済みの過去記録とお散歩地図ルートは残る家に保持されます。一方、<strong>アカウント完全削除（退会）時</strong>はご本人の生GPSルート・家族ルームのお散歩地図ルート連携・プロフィール写真・共有同意・移行台帳が完全削除され、共有のお世話・アルバム・健康・体重・お散歩概要は作成者匿名化（<code class="tech">00000000-...</code>）で保持されます。</p>
+        <h3>家族アルバムの利用ルール</h3>
+        <p>嫌がらせ、性的・暴力的な内容、スパム、本人の許可のない個人情報の公開を禁止します。新しい投稿やコメントの作成、過去の記録の移行には同意が必要です。同意した規約の版と日時を記録します。</p>
+        <p>一般メンバーも、オーナーを含む投稿者や投稿、コメントを通報できます。通報した投稿やコメントは自分の画面で非表示になり、投稿者を通報するとブロックされます。通報せずに非表示やブロックを設定したり、解除したりすることもできます。投稿を非表示にするとコメントと添付ファイルも隠れます。ブロックした人の投稿、コメント、添付ファイルは表示されません。</p>
+        <p>運営者は通報への対応のため、通報者、対象、理由、受付日時と対応状況を保管します。オーナーには通報一覧を公開しません。アカウント削除時には同意記録と自分の非表示・ブロック設定を削除し、通報記録から本人のアカウント識別子を取り除きます。ルームの解散時には通報記録も削除します。</p>
+        <p>投稿前の添付ファイルはアップロードした人だけが閲覧できます。1時間以内に投稿しなかった場合は閲覧期限が切れ、サーバーでの削除対象となります。投稿後はその投稿を閲覧できるメンバーだけが新しいリンクを取得できます。発行済みのアプリ内リンクは最長120秒間有効な場合があります。端末に保存済みのコピーは残ることがあります。</p>
+        <h3>共有の星のタネと飾り</h3>
+        <p>星のタネと解放したアイテムは家に帰属します。参加時に残高は合算されません。自分だけで使ってきた家は参加時に凍結し、退出時に復元します。退出や強制退出の後も共有の資産はその家に残ります。オーナーと利用権限を与えられたメンバーが残高を使えます。オーナーの交代時には委任した利用権限をすべて取り消します。1人の家や凍結中の家も含め、解散時には残高とアイテムが消滅し、返還・分配は行いません。</p>
+        <p>全メンバーが獲得・利用履歴、操作したアカウント、アイテムと残高を確認できます。アカウントを削除すると残る家の台帳から本人の識別子を取り除きます。重複付与を防ぐため、韓国時間の午前0時まで仮名化した印で当日の上限を管理し、次の付与・利用・ゲーム処理時に過去の印を削除します。</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1055,14 +1082,14 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="tag tag-delete">即時完全削除</span></td>
-                <td>アカウント（<code class="tech">auth.users</code>）・セッション、個人プロフィール（<code class="tech">profiles</code>）、ご本人のプロフィール写真（<code class="tech">user-avatars</code> 非公開バケット）、ご本人の生GPSルート（<code class="tech">walks.raw_points</code>）、<strong>家族ルームのお散歩地図ルート連携</strong>、家族共有の同意記録・移行台帳、個人メディア（<code class="tech">walk-media/{uid}/</code>・<code class="tech">walk-media/minime/{uid}/</code>）、招待コード・星のタネ、端末ローカルキャッシュ・ウィジェット・通知予約</td>
+                <td><span class="tag tag-delete">完全削除</span></td>
+                <td>アカウント（<code class="tech">auth.users</code>）・セッション、個人プロフィール（<code class="tech">profiles</code>）、ご本人のプロフィール写真（<code class="tech">user-avatars</code> 非公開バケット）、ご本人の生GPSルート（<code class="tech">walks.raw_points</code>）、<strong>家族ルームのお散歩地図ルート連携</strong>、家族共有の同意記録・移行台帳、個人メディア（<code class="tech">walk-media/{uid}/</code>・<code class="tech">walk-media/minime/{uid}/</code>）、招待コード、端末ローカルキャッシュ・ウィジェット・通知予約</td>
                 <td>アカウント完全削除（退会）時にサーバーおよび端末から復元不能な形で完全削除します。オーナー1人だけの家族ルームが解散すると、そのルームの記録と <code class="tech">family-media</code> バケット内の該当ルームのメディアを削除します。</td>
               </tr>
               <tr>
                 <td><span class="tag tag-anon">家族共有保全・非識別化</span></td>
                 <td>共有のお世話・アルバム・健康・投薬・体重記録、<strong>お散歩概要（日付・距離・時間・公共場所名）</strong>、ペットプロフィール、お庭の状態、アルバムコメント、非公開の <code class="tech">family-media</code> メディア、および参照中の共有派生メディア</td>
-                <td>引継ぎ後に元オーナーがアカウントを削除する場合や一般メンバーがアカウントを完全削除する場合、お散歩地図ルート連携は完全削除され、共有のお世話・アルバム・健康・体重・お散歩概要のみ作成者・更新者の識別子（<code class="tech">author_id</code>・<code class="tech">updated_by</code>・<code class="tech">actor_id</code>・<code class="tech">created_by</code>など）を匿名化（<code class="tech">00000000-...</code>）して残るメンバーのために保持します。該当ルームの非公開 <code class="tech">family-media</code> メディアおよび残った記録から参照中のミニミー等の共有派生メディアも保持します。</td>
+                <td>引継ぎ後に元オーナーがアカウントを削除する場合や一般メンバーがアカウントを完全削除する場合、お散歩地図ルート連携は完全削除され、共有のお世話・アルバム・健康・体重・お散歩概要は作成者・更新者の識別子（<code class="tech">author_id</code>・<code class="tech">updated_by</code>・<code class="tech">actor_id</code>・<code class="tech">created_by</code>など）を匿名化（<code class="tech">00000000-...</code>）して残るメンバーのために保持します。該当ルームの非公開 <code class="tech">family-media</code> メディアおよび残った記録から参照中のミニミー等の共有派生メディアも保持します。</td>
               </tr>
               <tr>
                 <td><span class="tag tag-retain">法令上の保管例外</span></td>
@@ -1077,15 +1104,15 @@
         <h2><span class="step-badge">処理期限</span>処理の目安と再登録について</h2>
         <div class="timeline-grid">
           <div class="timeline-box">
-            <strong>アプリ内削除 · 即時処理</strong>
-            <p>本人再認証と確定後ただちに削除を実行します。ストレージ整理が一時中断された場合も完了まで安全に自動再試行します。</p>
+            <strong>アプリ内削除 · 即時開始</strong>
+            <p>再認証と最終確認後に削除を開始します。サーバーが受付を確認した場合にのみ処理番号を表示します。アプリは状況を照会し、削除要求を自動で再送しません。整理に失敗した場合やサーバーの処理権限の有効時間が切れた場合は、運営者がサーバーで同じ処理を再開します。完了後24時間は最初の申請時の認証情報で完了を確認できます。受付状況が分からないときは、再度申請する前にサポートにお問い合わせください。</p>
           </div>
           <div class="timeline-box">
             <strong>ウェブ申請 · 本人確認後 7日以内</strong>
             <p>登録ログイン方法ごとの本人確認が完了した日から <strong>7日以内</strong> に削除を完了し、連絡先メールへ通知します。</p>
           </div>
         </div>
-        <p style="margin-top: 14px;">削除完了後のデータ復元はできません。同じソーシャルアカウントで再登録しても、以前の個人データは引き継がれず新規アカウントとして作成されます。施行日：2026-12-26</p>
+        <p style="margin-top: 14px;">削除完了後のデータ復元はできません。同じソーシャルアカウントで再登録しても、以前の個人データは引き継がれず新規アカウントとして作成されます。施行日：2026-12-27</p>
       </section>
     </div>
   </main>
@@ -1163,11 +1190,18 @@
 
       var KOREAN_NAMES = { ko: '한국어', en: 'Korean', ja: '韓国語' };
 
+      var description = document.querySelector('meta[name="description"]');
+      var descriptions = {
+        ko: description.content,
+        en: 'How to delete your HARU YARD account in the app or request deletion online.',
+        ja: 'HARU YARD のアプリ内でのアカウント削除方法とウェブ申請のご案内。'
+      };
       function applyLang(lang, updateUrl) {
         if (lang !== 'ko' && lang !== 'en' && lang !== 'ja') lang = 'ko';
         document.documentElement.setAttribute('data-active-lang', lang);
         document.documentElement.lang = lang;
         document.title = TITLES[lang];
+        description.content = descriptions[lang];
 
         var buttons = document.querySelectorAll('[data-set-lang]');
         for (var i = 0; i < buttons.length; i++) {
@@ -1202,7 +1236,7 @@
 
       function buildSummaryText(payload) {
         return [
-          'App: HARU YARD (v1.0 RC2)',
+          'App: HARU YARD (v1.0 RC3)',
           'To: ' + SUPPORT_EMAIL,
           'Locale: ' + payload.locale,
           'Provider: ' + payload.provider,
