@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-active-lang="ko" data-code-state="missing">
 <head>
+  <meta name="referrer" content="no-referrer">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
@@ -828,16 +829,20 @@
       };
 
       function extractRawCode() {
-        var hashRaw = (window.location.hash || '').replace(/^#/, '');
-        if (hashRaw) {
-          var hashParams = new URLSearchParams(hashRaw);
-          var fromHash = hashParams.get('code');
-          if (fromHash !== null) return fromHash;
-        }
-        var searchParams = new URLSearchParams(window.location.search);
-        var fromSearch = searchParams.get('code');
-        if (fromSearch !== null) return fromSearch;
-        return null;
+        var hash = window.location.hash;
+        var query = window.location.search;
+        if (!hash && !query) return null;
+        // Mirror the app's one-code contract. Newly shared links use a
+        // fragment. Retain single-code query support for older invitations.
+        if (hash && query) return 'invalid';
+        var raw = hash || query;
+        if (raw.indexOf('code=') < 0) return null;
+        var match = /^[?#]code=([^?#&]+)$/.exec(raw);
+        if (!match) return 'invalid';
+        try {
+          var code = decodeURIComponent(match[1]);
+          return code.trim() === code ? code : 'invalid';
+        } catch (err) { return 'invalid'; }
       }
 
       function validateCode(raw) {
